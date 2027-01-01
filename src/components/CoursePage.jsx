@@ -3,6 +3,7 @@ import { G, LS } from '../data/lessons.js';
 import { COURSES, PATH, trackOf } from '../data/courses.js';
 import { read } from '../lib/store.js';
 import CourseArt from './CourseArt.jsx';
+import { DEEP } from '../data/deep/index.js';
 import TopBar from './TopBar.jsx';
 
 /* one module and nothing else */
@@ -43,7 +44,7 @@ export default function CoursePage({ g }) {
               <a href={`#${l.id}`} className={done.includes(l.id) ? 'done' : ''}>
                 <span className="num">{done.includes(l.id) ? '✓' : i + 1}</span>
                 <span>
-                  <strong>{l.name}</strong>
+                  <strong>{l.name}{DEEP[l.id] && <em className="deeptag">also in depth</em>}</strong>
                   <small>{l.hook}</small>
                 </span>
                 <b>{done.includes(l.id) ? 'Again' : 'Open'} →</b>

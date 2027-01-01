@@ -5,9 +5,13 @@ import App from './App.jsx';
 import Home from './components/Home.jsx';
 import CoursePage from './components/CoursePage.jsx';
 import TrackPage from './components/TrackPage.jsx';
+import DeepPage from './components/DeepPage.jsx';
+import { DEEP } from './data/deep/index.js';
 
 const where = () => {
   const h = location.hash.slice(1);
+  const [id, level] = h.split('/');
+  if (level === 'deep' && DEEP[id]) return { deep: id };
   if (LS.some((l) => l.id === h)) return 'lesson';
   const track = TRACKS.find((t) => t.slug === h);
   if (track) return track;
@@ -24,6 +28,7 @@ export default function Root() {
     return () => removeEventListener('hashchange', f);
   }, []);
   if (page === 'lesson') return <App />;
+  if (page.deep) return <DeepPage id={page.deep} />;
   if (page.modules) return <TrackPage track={page} />;
   return page === 'home' ? <Home /> : <CoursePage g={page} />;
 }

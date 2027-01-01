@@ -15,6 +15,8 @@ import Controls from './components/Controls.jsx';
 import Quiz, { questionsFor } from './components/Quiz.jsx';
 import { PRACTICE } from './data/practice.js';
 import { DETAIL } from './data/detail.js';
+import { DEEP } from './data/deep/index.js';
+import LevelSwitch from './components/LevelSwitch.jsx';
 import { WORDS, markWords } from './data/words.js';
 import StepPath from './components/StepPath.jsx';
 import TopBar from './components/TopBar.jsx';
@@ -187,6 +189,7 @@ export default function App() {
             <p id="hook">{lesson.hook}{first && <span className="before"> New to this? First do <a href={`#${first.id}`}>{first.name}</a>.</span>}</p>
           </div>
           <div className="tools">
+            {DEEP[lesson.id] && <LevelSwitch id={lesson.id} />}
             <button className="btn" id="auto" aria-pressed={playing} onClick={() => (playing ? pause() : go(isQuiz ? 0 : n, true))}>{playing ? 'Pause' : 'Play'}</button>
             <button className="btn" id="again" onClick={() => { setReplay(replay + 1); go(isQuiz ? 0 : n, playing); }}>Replay</button>
             <button className="btn" id="speed" onClick={() => setSpeed(SPEEDS[rate])}>Speed {rate}×</button>

@@ -1,0 +1,38 @@
+import { useEffect } from 'react';
+import { G, LS } from '../data/lessons.js';
+import { COURSES, trackOf } from '../data/courses.js';
+import { DEEP } from '../data/deep/index.js';
+import TopBar from './TopBar.jsx';
+import LevelSwitch from './LevelSwitch.jsx';
+
+/* the deep level of a lesson: one long page to read and try */
+export default function DeepPage({ id }) {
+  const lesson = LS.find((l) => l.id === id);
+  const d = DEEP[id];
+  const track = trackOf(lesson.g);
+  useEffect(() => { window.scrollTo(0, 0); }, [id]);
+  const jump = (n) => document.getElementById(`part-${n}`).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  return (
+    <div id="home" className="deep">
+      <TopBar />
+      <div className="deepgrid">
+        <nav aria-label="Parts of this lesson">
+          <b>In this lesson</b>
+          <ol>{d.sections.map(([h], i) => <li key={h}><button onClick={() => jump(i)}>{h}</button></li>)}</ol>
+          <span className="by">Powered by Sajid</span>
+        </nav>
+        <main>
+          <div className="crumb"><a href="#home">All courses</a> / <a href={`#${track.slug}`}>{track.title}</a> / <a href={`#${COURSES[lesson.g].slug}`}>{G[lesson.g]}</a></div>
+          <div className="deephead"><h1>{lesson.name}, in depth</h1><LevelSwitch id={id} deep /></div>
+          <p className="lead2">{d.lead}</p>
+          <div className="goals"><b>After this you can (about {d.minutes} minutes)</b><ul>{d.goals.map((g) => <li key={g}>{g}</li>)}</ul></div>
+          {d.sections.map(([h, body], i) => <section key={h} id={`part-${i}`}><h2><span className="num">{i + 1}</span>{h}</h2>{body}</section>)}
+          <section className="goals"><h2>The five things to keep</h2><ul>{d.takeaways.map((t) => <li key={t}>{t}</li>)}</ul></section>
+          <section><h2>Could you explain it in an interview?</h2><p>Answer aloud first, then open the answer.</p>{d.questions.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
+          <section><h2>Go on from here</h2><p className="nexts">{d.next.map((n) => <a className="btn" key={n} href={`#${n}`}>{LS.find((l) => l.id === n).name}</a>)}</p>
+            <h3>Sources</h3><ul>{d.sources.map(([t, u]) => <li key={u}><a href={u} target="_blank" rel="noopener">{t}</a></li>)}</ul></section>
+        </main>
+      </div>
+    </div>
+  );
+}

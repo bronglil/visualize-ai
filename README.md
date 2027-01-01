@@ -44,4 +44,8 @@ Put `public/voice/<code>/<lesson>.json` files in place and add a button in `src/
 
 The voices were made with the open-source Kokoro model. The typeface is JetBrains Mono (SIL Open Font License).
 
+## Deep lessons
+
+A lesson can have a second, deep level at `#<lesson>/deep`. Write it in `src/data/deep/<lesson>.jsx` and list it in `src/data/deep/index.js`. RAG is the first one.
+
 Powered by Sajid.
