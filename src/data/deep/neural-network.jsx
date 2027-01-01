@@ -1,12 +1,12 @@
-import { OneNeuron, Softmax, Stairs, TrainIt } from '../../components/LearnFigures.jsx';
+import { NetLab, OneNeuron, SevenOrOne, Softmax, Stairs, TrainIt } from '../../components/LearnFigures.jsx';
 import { Find, Program, Table } from '../../components/DeepParts.jsx';
 import program from './neural-network.py?raw';
 import output from './neural-network.out.txt?raw';
 
 export const neuralNetwork = {
-  minutes: 25,
+  minutes: 30,
   lead: 'From a single circle to a network that learns. You calculate one by hand, train a real one in your browser, and write one without any library.',
-  goals: ['Calculate what one artificial neuron does', 'Explain why layers need a bend between them', 'Count the weights of a network', 'Describe one full round of training', 'Recognise the usual faults'],
+  goals: ['Calculate what one artificial neuron does', 'Explain why layers need a bend between them', 'Count the weights of a network', 'Do one full round of training on paper', 'Recognise the usual faults'],
   sections: [
     ['A problem that no straight line can solve', <>
       <p>A light on the stairs has two switches, one upstairs and one downstairs. The lamp is on when exactly <b>one</b> of them is pressed.</p>
@@ -43,15 +43,50 @@ export const neuralNetwork = {
       <Softmax />
       <p>A high share is not a promise. A network that sees a picture of a car must still hand out 100% among cat, dog and bird.</p>
     </>],
-    ['How it learns: one round of training', <>
+    ['Train one neuron by hand', <>
+      <p>How do weights get their values? Take the smallest digit reader possible. It has one neuron and looks at only two things: is there a <b>bar</b> at the top, and is there a downward <b>stroke</b>? A 7 has both. A 1 has only the stroke.</p>
+      <p>The neuron should say how likely it is that the picture shows a 7. Both weights start at 0, so at first it knows nothing. Press <b>Train 1 round</b> once and compare each line with the table below.</p>
+      <SevenOrOne />
+      <p><b>The four rules it follows,</b> again and again:</p>
       <ol className="calc">
-        <li><b>Forward:</b> an example goes in, a guess comes out. Say 0.8, while 0 would be right.</li>
-        <li><b>Loss:</b> one number says how bad that was.</li>
-        <li><b>Backward:</b> starting at the output, each weight gets its share of the blame. This is backpropagation. It uses one rule again and again: blame behind × own influence.</li>
-        <li><b>Step:</b> each weight moves a little against its slope. This is gradient descent.</li>
-        <li><b>Again</b> with the next example, often millions of times.</li>
+        <li><b>Score</b> = bar × its weight + stroke × its weight</li>
+        <li><b>Chance</b> = the score squeezed between 0 and 1 by the sigmoid curve. A score of 0 becomes 0.50</li>
+        <li><b>Error</b> = right answer − chance. The right answer is 1 for a 7 and 0 for a 1</li>
+        <li><b>New weight</b> = old weight + error × input</li>
       </ol>
-      <p>The weights start as small random numbers. If they all started equal, all circles in a layer would receive the same blame and stay equal for ever. You would have paid for 128 circles and got one.</p>
+      <p><b>Round 1 on paper:</b></p>
+      <Table head={['', 'Picture of a 7', 'Picture of a 1']} rows={[
+        ['Inputs (bar, stroke)', '1 and 1', '0 and 1'],
+        ['Score', '0 × 1 + 0 × 1 = 0', '0.50 × 0 + 0.50 × 1 = 0.50'],
+        ['Chance of 7', '0.50', '0.62'],
+        ['Error', '1 − 0.50 = +0.50', '0 − 0.62 = −0.62'],
+        ['Weight for the bar', '0 + 0.50 × 1 = 0.50', '0.50 − 0.62 × 0 = 0.50'],
+        ['Weight for the stroke', '0 + 0.50 × 1 = 0.50', '0.50 − 0.62 × 1 = −0.12']]} />
+      <p>Now go to round 100. The bar has reached +7.38 and the stroke −3.49. For a 7 the score is 7.38 − 3.49 = 3.89, a chance of 98%. For a 1 it is −3.49, a chance of 3%. Both are right.</p>
+      <p><b>What did it discover?</b> The bar is the evidence for a 7. The stroke is in both pictures, so it cannot tell them apart. Its negative weight works like a cautious rule: assume it is not a 7, unless there is a bar.</p>
+      <details><summary>Check yourself: why did the picture of a 1 change the stroke’s weight but not the bar’s?</summary><p>The change is error × input. A 1 has no bar, so that input is 0, and −0.62 × 0 = 0. A weight is only corrected if its input took part in the guess. The stroke was there (input 1), so it carries the whole error of −0.62.</p></details>
+      <p className="note"><b>To be honest:</b> a real digit reader is not told what a bar is. It gets raw pixels and many neurons and has to find such features by itself. But the loop is the same: guess, measure the error, correct the weights, repeat.</p>
+    </>],
+    ['The same round in a real network', <>
+      <p>Now a complete small network: the stairs light again, with two switches, two hidden circles and a lamp. Every weight is written on its line, and the three biases are in the list below. You can turn each one and see: <b>if this changes, then that happens</b>.</p>
+      <NetLab />
+      <p><b>Follow one correction by hand.</b> Press “Start again”, choose “only B on”, and press “Correct it once”. The lamp should be 1.</p>
+      <ol className="calc">
+        <li><b>Forward, h1:</b> 0 × 1 + 1 × 1 − 0.5 = 0.5, squeezed: <b>0.62</b></li>
+        <li><b>Forward, h2:</b> 0 × 1 + 1 × 1 − 1.5 = −0.5, squeezed: <b>0.38</b></li>
+        <li><b>Forward, lamp:</b> 0.62 × 1 + 0.38 × (−1) = 0.24, squeezed: <b>0.56</b></li>
+        <li><b>Error:</b> 1 − 0.56 = <b>+0.44</b>. The lamp should be brighter</li>
+        <li><b>Weight h1 → lamp:</b> 1 + 0.5 × 0.44 × 0.62 = <b>1.14</b></li>
+        <li><b>Weight h2 → lamp:</b> −1 + 0.5 × 0.44 × 0.38 = <b>−0.92</b></li>
+        <li><b>Blame for h1:</b> error × its weight × how easily it can still move: 0.44 × 1 × 0.62 × 0.38 = <b>+0.10</b></li>
+        <li><b>Weight B → h1:</b> 1 + 0.5 × 0.10 × 1 = <b>1.05</b></li>
+        <li><b>Weight A → h1:</b> 1 + 0.5 × 0.10 × 0 = <b>1.00</b>. Switch A was off, so nothing changes</li>
+      </ol>
+      <p>The 0.5 is the learning rate. Afterwards the lamp says 0.65 instead of 0.56, a small step in the right direction.</p>
+      <p><b>What is new compared with the single neuron?</b> Only step 7. The hidden circles have no right answer of their own. They get their share of the blame from the circle behind them, through the weight that connects them. This is <b>backpropagation</b>.</p>
+      <p>Then press “300 rounds”. All four cases become right, which no single neuron could do.</p>
+      <p>In a large network the same thing happens with millions or billions of weights. They start as small random numbers. If they all started equal, all circles in a layer would receive the same blame and stay equal for ever. You would have paid for 128 circles and got one.</p>
+      <p><b>And with many circles at once:</b></p>
       <TrainIt />
     </>],
     ['Write one yourself', <>

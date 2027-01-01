@@ -148,3 +148,87 @@ export function TrainIt() {
     </Fig>
   );
 }
+
+/* one neuron learns to tell a 7 from a 1 */
+const PICS = [
+  ['a 7', [1, 1], 1, ['11111', '00001', '00010', '00100', '00100']],
+  ['a 1', [0, 1], 0, ['00100', '00100', '00100', '00100', '00100']],
+];
+const squeeze = (z) => 1 / (1 + Math.exp(-z));
+export const oneRound = (w) => {
+  const log = []; let [a, b] = w;
+  for (const [name, [x, y], t] of PICS) {
+    const z = a * x + b * y, p = squeeze(z), e = t - p, old = [a, b];
+    a += e * x; b += e * y; log.push({ name, x: [x, y], z, p, e, t, old, now: [a, b] });
+  }
+  return { w: [a, b], log };
+};
+const num = (v) => (Math.abs(v) < 0.005 ? '0.00' : v.toFixed(2).replace('-', '−')), par = (v) => (v < 0 ? `(${num(v)})` : num(v));
+export function SevenOrOne() {
+  const [s, setS] = useState({ w: [0, 0], log: null, n: 0 });
+  const run = (k) => setS((o) => { let r = { w: o.w, log: o.log }; for (let i = 0; i < k; i++) r = oneRound(r.w); return { ...r, n: o.n + k }; });
+  return (
+    <Fig note="Learning rate 1, to keep the sums short. The program works with more decimals than you see here.">
+      <div className="digits">{PICS.map(([name, [x, y], , rows]) => <div key={name}>
+        <svg viewBox="0 0 50 50" role="img" aria-label={`Picture of ${name}`}>{rows.flatMap((r, j) => [...r].map((c, i) => <rect key={`${i}${j}`} x={i * 10} y={j * 10} width="9.4" height="9.4" rx="1.5" fill={c === '1' ? (x && j === 0 ? '#ff6b4a' : '#3565e8') : '#efe6d6'} />))}</svg>
+        <p><b>{name}</b><br />bar {x}, stroke {y}<br />chance of 7: <b>{Math.round(squeeze(s.w[0] * x + s.w[1] * y) * 100)}%</b></p></div>)}</div>
+      <p>After {s.n} round{s.n === 1 ? '' : 's'}: weight for the bar <b>{num(s.w[0])}</b>, weight for the stroke <b>{num(s.w[1])}</b></p>
+      <div className="dpick"><button onClick={() => run(1)}>Train 1 round</button><button onClick={() => run(10)}>10 rounds</button><button onClick={() => run(100 - (s.n % 100))}>Go to round {s.n - (s.n % 100) + 100}</button><button onClick={() => setS({ w: [0, 0], log: null, n: 0 })}>Start again</button></div>
+      {s.log && <div className="three pair">{s.log.map((l) => <div key={l.name}><b>Round {s.n}, picture of {l.name}</b>
+        <ol className="sum"><li>Score: {num(l.old[0])} × {l.x[0]} + {par(l.old[1])} × {l.x[1]} = <b>{num(l.z)}</b></li><li>Chance of 7: <b>{l.p.toFixed(2)}</b></li><li>Error: {l.t} − {l.p.toFixed(2)} = <b>{num(l.e)}</b></li><li>Bar: {num(l.old[0])} + {par(l.e)} × {l.x[0]} = <b>{num(l.now[0])}</b></li><li>Stroke: {num(l.old[1])} + {par(l.e)} × {l.x[1]} = <b>{num(l.now[1])}</b></li></ol></div>)}</div>}
+    </Fig>
+  );
+}
+
+/* a whole small network, open: change any weight, or let it correct itself. Two switches, two hidden circles, one lamp. */
+const WN = ['A → h1', 'B → h1', 'bias of h1', 'A → h2', 'B → h2', 'bias of h2', 'h1 → lamp', 'h2 → lamp', 'bias of lamp'];
+const W0 = [1, 1, -0.5, 1, 1, -1.5, 1, -1, 0];
+const FOUR = [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]];
+const FNAME = ['both off', 'only B on', 'only A on', 'both on'];
+export const flow = (w, [a, b]) => {
+  const h1 = squeeze(w[0] * a + w[1] * b + w[2]), h2 = squeeze(w[3] * a + w[4] * b + w[5]);
+  return { h1, h2, p: squeeze(w[6] * h1 + w[7] * h2 + w[8]) };
+};
+export const correct = (w, ex, rate = 0.5) => {
+  const [a, b, t] = ex, { h1, h2, p } = flow(w, ex), e = t - p, e1 = e * w[6] * h1 * (1 - h1), e2 = e * w[7] * h2 * (1 - h2);
+  const d = [e1 * a, e1 * b, e1, e2 * a, e2 * b, e2, e * h1, e * h2, e].map((v) => v * rate);
+  return { w: w.map((v, i) => v + d[i]), d, e, e1, e2 };
+};
+export function NetLab() {
+  const [w, setW] = useState(W0), [x, setX] = useState(1), [k, setK] = useState(6);
+  const [say, setSay] = useState(null), [log, setLog] = useState(null), [n, setN] = useState(0);
+  const ex = FOUR[x], f = flow(w, ex), err = ex[2] - f.p;
+  const turn = (v) => {
+    const q = w.map((o, i) => (i === k ? v : o)), from = say?.k === k && say?.x === x ? say : { k, x, v: w[k], p: f.p };
+    setW(q); setLog(null); setSay({ ...from, now: v, q: flow(q, ex).p });
+  };
+  const learn = (rounds) => {
+    if (!rounds) { const r = correct(w, ex); setLog({ ...r, old: w, x }); setW(r.w); } else { let q = w; for (let i = 0; i < rounds; i++) for (const d of FOUR) q = correct(q, d).w; setW(q); setN(n + rounds); setLog(null); }
+    setSay(null);
+  };
+  const N = [[50, 60, ex[0], 'switch A'], [50, 190, ex[1], 'switch B'], [215, 60, f.h1, 'h1'], [215, 190, f.h2, 'h2'], [380, 125, f.p, 'lamp']];
+  const E = [[0, 2, 0, 0.5, -9], [1, 2, 1, 0.27, -3], [0, 3, 3, 0.27, 14], [1, 3, 4, 0.5, 20], [2, 4, 6, 0.5, -11], [3, 4, 7, 0.5, 22]];
+  const closer = say && Math.abs(ex[2] - say.q) < Math.abs(ex[2] - say.p) - 0.0005, same = say && Math.abs(say.q - say.p) < 0.0005;
+  return (
+    <Fig note="Everything is worked out live, with a learning rate of 0.5. All circles use the sigmoid curve.">
+      <p><b>1. Choose what goes in</b></p>
+      <Pick label="Example" items={FNAME} value={x} onPick={(i) => { setX(i); setSay(null); setLog(null); }} />
+      <svg className="netsvg" viewBox="0 8 430 234" role="img" aria-label={`The network says ${f.p.toFixed(2)}, right is ${ex[2]}`}>
+        {E.map(([a, b, i]) => <line key={i} x1={N[a][0]} y1={N[a][1]} x2={N[b][0]} y2={N[b][1]} stroke={i === k ? '#ff6b4a' : w[i] < 0 ? '#3565e8' : '#1c2b33'} strokeWidth={Math.min(9, 1 + Math.abs(w[i]) * 1.1)} strokeLinecap="round" />)}
+        {E.map(([a, b, i, at, dy]) => <text key={i} className="wt" x={N[a][0] + (N[b][0] - N[a][0]) * at} y={N[a][1] + (N[b][1] - N[a][1]) * at + dy} textAnchor="middle" fill={i === k ? '#c43d1e' : w[i] < 0 ? '#234fc4' : '#1c2b33'}>{num(w[i])}</text>)}
+        {N.map(([cx, cy, v, t], i) => <g key={t}><circle cx={cx} cy={cy} r="25" fill={`color-mix(in srgb, #ffbf3c ${Math.round(v * 100)}%, #fff)`} stroke="#1c2b33" strokeWidth="2.5" /><text x={cx} y={cy + 5} textAnchor="middle">{i < 2 ? v : v.toFixed(2)}</text><text x={cx} y={i % 2 ? cy + 44 : i === 4 ? cy + 44 : cy - 34} textAnchor="middle">{t}</text></g>)}
+      </svg>
+      <p>The lamp should be <b>{ex[2]}</b>. The network says <b>{f.p.toFixed(2)}</b>. Error: <b>{num(err)}</b></p>
+      <p><b>2. Change one weight yourself</b></p>
+      <Pick label="Weight" items={WN} value={k} onPick={(i) => { setK(i); setSay(null); }} />
+      <Slide label={WN[k]} value={Math.max(-8, Math.min(8, w[k]))} show={num(w[k])} set={turn} min={-8} max={8} step={0.1} />
+      <p role="status">{!say ? 'Move it and see what happens to the lamp.' : same ? `You changed ${WN[k]} from ${num(say.v)} to ${num(say.now)}, and nothing happened. Its input is 0, so this weight has no say in this example.` : `You changed ${WN[k]} from ${num(say.v)} to ${num(say.now)}. So the lamp went from ${say.p.toFixed(2)} to ${say.q.toFixed(2)}. That is ${closer ? 'closer to' : 'further from'} the right answer, ${ex[2]}.`}</p>
+      <p><b>3. Or let it correct itself</b></p>
+      <div className="dpick"><button onClick={() => learn(0)}>Correct it once, for this example</button><button onClick={() => learn(1)}>1 round with all four</button><button onClick={() => learn(300)}>300 rounds</button><button onClick={() => { setW(W0); setSay(null); setLog(null); setN(0); }}>Start again</button></div>
+      {log && <><p>Error {num(log.e)}. Blame passed back: h1 gets {num(log.e1)}, h2 gets {num(log.e2)}.</p>
+        <div className="wlist">{WN.map((t, i) => <div key={t}><span>{t}</span><i>{num(log.old[i])} → <b>{num(log.w[i])}</b></i><small>{Math.abs(log.d[i]) < 1e-9 ? 'input was 0, no change' : log.d[i] > 0 ? 'up' : 'down'}</small></div>)}</div></>}
+      <p>All four cases{n ? ` after ${n} round${n > 1 ? 's' : ''}` : ''}:</p>
+      <div className="wlist four">{FOUR.map((d, i) => { const p = flow(w, d).p, ok = (p > 0.5) === !!d[2]; return <div key={i} className={ok ? 'ok' : 'bad'}><span>{FNAME[i]}</span><i>{p.toFixed(2)}</i><small>should be {d[2]}, {ok ? 'right' : 'wrong'}</small></div>; })}</div>
+    </Fig>
+  );
+}
