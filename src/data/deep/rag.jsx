@@ -1,4 +1,5 @@
 import { Angle, Cutting, FindFault, HowMany, Searches, TwoJobs } from '../../components/RagFigures.jsx';
+import { Program } from '../../components/DeepParts.jsx';
 import program from './rag.py?raw';
 
 /* The deep level of the RAG lesson. Sections: [heading, content] */
@@ -72,7 +73,7 @@ Question: Can I return an item and get my money back?`}</pre>
     </>],
     ['Build one yourself', <>
       <p>This is a complete small RAG in plain Python. You install nothing and need no account. Copy it into a file called <b>rag.py</b> and run <b>python3 rag.py</b>.</p>
-      <Program />
+      <Program code={program} />
       <p>It prints this, and then the finished message for the model:</p>
       <pre className="code">{`0.50  Refunds\n0.30  Returns`}</pre>
       <p>It uses word counts instead of an embedding model, so it finds “money back” but not “refund me”. Try this: change the question to “When does my parcel come?”. Every score is 0.00, exactly the weakness of keyword search you saw above.</p>
@@ -121,11 +122,3 @@ Question: Can I return an item and get my money back?`}</pre>
   next: ['chunking', 'vector-index', 'reranking', 'rag-evaluation', 'agentic-retrieval'],
 };
 
-function Program() {
-  return (
-    <div className="program">
-      <button className="btn" onClick={(e) => { const b = e.currentTarget; const say = (t) => { b.textContent = t; }; (navigator.clipboard?.writeText(program) ?? Promise.reject()).then(() => say('Copied'), () => say('Select the text to copy it')); }}>Copy the program</button>
-      <pre className="code" tabIndex="0">{program}</pre>
-    </div>
-  );
-}

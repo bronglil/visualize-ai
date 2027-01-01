@@ -46,6 +46,6 @@ The voices were made with the open-source Kokoro model. The typeface is JetBrain
 
 ## Deep lessons
 
-A lesson can have a second, deep level at `#<lesson>/deep`. Write it in `src/data/deep/<lesson>.jsx` and list it in `src/data/deep/index.js`. RAG is the first one.
+A lesson can have a second, deep level at `#<lesson>/deep`. Write it in `src/data/deep/<lesson>.jsx` and list it in `src/data/deep/index.js`. Programs (`.py`) and their real output (`.out.txt`) lie next to it and are shown on the page. Finished: RAG, gradient descent, neural network, tokenization, embeddings, self-attention.
 
 Powered by Sajid.

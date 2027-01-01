@@ -1,0 +1,9 @@
+round    0   loss 0.784
+round  500   loss 0.003
+round 1000   loss 0.001
+round 1500   loss 0.001
+round 2000   loss 0.001
+switches (0, 0)   should be 0   network says 0.00
+switches (0, 1)   should be 1   network says 1.00
+switches (1, 0)   should be 1   network says 1.00
+switches (1, 1)   should be 0   network says 0.00

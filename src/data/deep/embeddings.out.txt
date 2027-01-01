@@ -1,0 +1,6 @@
+cat: {'drinks': 1, 'milk': 1, 'chases': 2, 'mouse': 1, 'dog': 1, 'sleeps': 1, 'sofa': 1, 'feed': 1}
+dog: {'drinks': 1, 'water': 1, 'chases': 1, 'cat': 1, 'sleeps': 1, 'floor': 1, 'feed': 1}
+
+closest to cat: dog 0.57, water 0.43, mouse 0.43
+closest to tea: coffee 1.00, hot 0.33, makes 0.33
+cat and tea: 0.12

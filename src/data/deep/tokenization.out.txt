@@ -1,0 +1,11 @@
+1. join a + y   (seen 31 times)
+2. join p + l   (seen 19 times)
+3. join pl + ay   (seen 19 times)
+4. join play + e   (seen 11 times)
+5. join s + t   (seen 10 times)
+6. join st + ay   (seen 10 times)
+
+played   -> playe | d
+stay     -> stay
+replay   -> r | e | play
+sprayed  -> s | p | r | ay | e | d

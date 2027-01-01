@@ -1,0 +1,8 @@
+Every word sees all words:
+  cat   cat  58%  milk  14%  it  28%   new meaning [6.33, 1.97]
+  milk  cat  14%  milk  58%  it  28%   new meaning [1.97, 6.33]
+  it    cat  68%  milk   8%  it  24%   new meaning [7.29, 1.29]
+A chatbot: each word sees only itself and what came before:
+  cat   cat 100%
+  milk  cat  20%  milk  80%
+  it    cat  68%  milk   8%  it  24%
