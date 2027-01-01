@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { num } from './DeepParts.jsx';
+import { Fig, num } from './DeepParts.jsx';
 
 /* interactive pictures for the deep RAG lesson. Everything is worked out here in the browser. */
 const Pick = ({ items, value, onPick, label }) => (
