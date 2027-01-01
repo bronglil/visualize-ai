@@ -9,7 +9,7 @@ for (const [id, l] of Object.entries(PARTS)) l.forEach((p, i) => { if (p) ST[`pa
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const time = (t, s) => 2600 + Math.max(t.split(' ').length * 360, (s.match(/>/g) || []).length * 1400);
 
-/* first the idea, then "now with an example", then the example. It goes on by itself; what was said stays on the page. */
+/* first the idea, then "now with an example", then the example. It goes on by itself, with one short text at a time. */
 export default function Part({ id, i }) {
   const p = PARTS[id]?.[i], box = useRef(null);
   const [n, setN] = useState(0), [go, setGo] = useState(false), [again, setAgain] = useState(0); // n: 0 idea, 1 bridge, 2 example
@@ -29,9 +29,7 @@ export default function Part({ id, i }) {
     <figure className="part">
       <div className={`cstage${n > 1 ? ' solved' : ''}`} ref={box}><span>{n > 1 ? 'An example' : 'The idea'}</span><Stage story={`part-${id}-${i}`} n={n > 1 ? 1 : 0} replay={again} /></div>
       <figcaption aria-live="polite">
-        <p>{p[1]}</p>
-        {n > 0 && <p className="bridge">Now let us understand it in more detail, with an example.</p>}
-        {n > 1 && <p>{p[3]}</p>}
+        {n === 1 ? <p key="b" className="bridge">Now let us understand it in more detail, with an example.</p> : <p key={n}>{p[n ? 3 : 1]}</p>}
       </figcaption>
       <div className="dpick">
         {n < 2 ? <><button onClick={() => { setGo(true); setN(n + 1); }}>Go on</button>{go && <button onClick={() => setGo(false)}>Pause</button>}</> : <button onClick={() => setAgain(again + 1)}>Play the example again</button>}

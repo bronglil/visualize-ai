@@ -174,7 +174,7 @@ export default function App() {
   return (
     <div className="shell">
       <TopBar>
-        <button className="btn" id="menu" onClick={() => setMenu(!menu)}>Lessons</button>
+        <button className="btn" id="menu" onClick={() => setMenu(!menu)}>☰ Course</button>
         <VoiceSwitch voice={voice} onChange={pickVoice} />
       </TopBar>
       <div className="app">

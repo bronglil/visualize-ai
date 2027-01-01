@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { LS } from '../data/lessons.js';
 import { COURSES, MAIN } from '../data/courses.js';
 import { read } from '../lib/store.js';
-import ChapterLessons from './ChapterLessons.jsx';
+import CourseTree from './CourseTree.jsx';
 import CourseArt from './CourseArt.jsx';
 import TopBar from './TopBar.jsx';
 
@@ -32,18 +32,7 @@ export default function TrackPage({ track }) {
         <CourseArt course={track} />
       </section>
       <section className="courses">
-        {track.modules.map((g, i) => (
-          <article className="module" key={g} aria-labelledby={`m${g}`}>
-            <header>
-              <span className="cnum">{i + 1}</span>
-              <div>
-                <h2 id={`m${g}`}><a href={`#${COURSES[g].slug}`}>{COURSES[g].name}</a></h2>
-                <p>{COURSES[g].about}</p>
-              </div>
-            </header>
-            <ChapterLessons g={g} done={done} />
-          </article>
-        ))}
+        <CourseTree key={track.slug} track={track} done={done} />
       </section>
       <footer className="foot"><span className="by">Powered by Sajid</span></footer>
     </div>

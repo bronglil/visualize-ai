@@ -26,7 +26,7 @@ Stop it with Ctrl + C.
 | Folder | What is in it |
 | --- | --- |
 | `src/App.jsx` | The page: lesson, step, voice and playback |
-| `src/components` | Sidebar, story stage, hands-on stage, controls, quiz, step path |
+| `src/components` | Course tree, story stage, hands-on stage, controls, quiz, step path |
 | `src/lib/storyEngine.js` | Moves the camera, characters and messages |
 | `src/lib/iso.js` | Draws every character and object |
 | `src/lib/narrator.js` | Plays the recorded voices |
