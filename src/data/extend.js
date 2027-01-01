@@ -11,7 +11,7 @@ import { DEEPER1 } from './deeper1.js';
 import { DEEPER2 } from './deeper2.js';
 import { DEEPER3 } from './deeper3.js';
 import { DEEPER4 } from './deeper4.js';
-import { COURSES, ORDER } from './courses.js';
+import { COURSES, NAMES, ORDER } from './courses.js';
 import { PRACTICE } from './practice.js';
 
 G.push(...GROUPS, ...GROUPS2, ...GROUPS3);
@@ -30,6 +30,7 @@ for (const l of [...MORE, ...ADVANCED, ...START, ...DEEPER1, ...DEEPER2, ...DEEP
 G.splice(0, G.length, ...COURSES.map((c) => c.name)); // the chapters
 
 /* put every lesson in its chapter and in teaching order */
+for (const l of LS) l.name = NAMES[l.id] ?? l.name;
 const byId = Object.fromEntries(LS.map((l) => [l.id, l]));
 const listed = Object.entries(ORDER).flatMap(([g, ids]) => ids.filter((id) => byId[id]).map((id) => Object.assign(byId[id], { g: +g })));
 LS.splice(0, LS.length, ...listed);

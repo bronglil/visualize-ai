@@ -8,7 +8,7 @@ export const selfAttention = {
   lead: 'The idea at the heart of ChatGPT, Claude and nearly every other language model. You work it out with three words, then see why it costs so much.',
   goals: ['Explain query, key and value', 'Calculate attention for three words', 'Say why the scores are divided', 'Explain why a chatbot may not look ahead', 'Judge what attention costs'],
   sections: [
-    ['The problem: a word needs the others', <>
+    ['Why words need context', <>
       <p>“The cat left the milk because <b>it</b> was sour.” You know that “it” is the milk. Change one word: “The cat left the milk because <b>it</b> was full.” Now “it” is the cat.</p>
       <p>The word “it” is the same in both. Its meaning lies somewhere else in the sentence. So every word must be able to look at the other words and take from them what it needs. Exactly this is self-attention.</p>
       <p>Older networks, called RNNs, read word by word and carried a memory along. What came early faded. Attention lets each word reach any other <b>directly</b>, and all at the same time.</p>
@@ -19,7 +19,7 @@ export const selfAttention = {
       <Table head={['Name', 'In the library', 'For the word “it”']} rows={[['Query', 'Your question', 'I am looking for something that can be tired'], ['Key', 'The label on the book', '“Cat” offers: I am an animal'], ['Value', 'What is in the book', 'What “cat” hands over when it is chosen']]} />
       <p>Where do they come from? The model has three learned tables. It multiplies the word’s embedding by each of them, and out come query, key and value. These tables are what training changes. The rule itself is fixed.</p>
     </>],
-    ['Work it out with three words', <>
+    ['Worked example: attention scores', <>
       <p>We take “cat”, “milk” and “it”, and lists of only two numbers. Think of the first as “animal” and the second as “food”. In a real model they have no such names.</p>
       <p>The query of “it” is (2, 0.5): it is mostly looking for an animal. The keys are cat (2, 0), milk (0, 2) and it (1, 1).</p>
       <ol className="calc">
@@ -36,43 +36,43 @@ export const selfAttention = {
       <pre className="code">{`Attention(Q, K, V) = softmax( Q × Kᵀ ÷ √d ) × V`}</pre>
       <p>Read it from the inside out: compare all queries with all keys, divide, turn into shares, mix the values. You have just done every part of it.</p>
     </>],
-    ['Why divide by the root?', <>
+    ['Scaled dot-product attention', <>
       <p>A score is a sum of many products. The longer the lists, the larger the scores tend to become. Softmax reacts strongly to large gaps: scores of 8 and 0 give 99.97% and 0.03%. Divided by 8 they become 1 and 0, and the shares 73% and 27%.</p>
       <Scale />
       <p>If one word already has nearly 100%, a small turn of the weights changes nothing any more, so the model stops learning. Dividing by √d keeps the scores in a healthy range, whatever the length d.</p>
     </>],
-    ['No looking ahead', <>
+    ['Causal masking', <>
       <p>A chatbot writes from left to right. While it chooses a word, the later words do not exist. In training, however, the whole sentence lies on the table. So the later words are covered with a <b>mask</b>: their scores are set to minus infinity, and softmax turns that into exactly 0%.</p>
       <Mask />
       <Check q="with the mask, why does “The” always have 100% on itself?">It is the first word. Nothing stands before it, so it is the only word it may look at, and the shares must add up to 100%.</Check>
       <p>Models that only understand a finished text, for example to sort or to search, may look in both directions. BERT is the best-known of these.</p>
     </>],
-    ['Many heads', <>
+    ['Multi-head attention', <>
       <p>One round of attention can follow one kind of link. But in a sentence several matter: who does it, to what, when, and what “it” stands for. So the model runs several smaller attentions side by side, called heads, and joins their results.</p>
       <p>An example: each word has 512 numbers and there are 8 heads. Each head works with 512 ÷ 8 = 64 numbers. So eight heads cost about as much as one large one.</p>
       <ol className="calc"><li>Tables for query, key and value: 3 × 512 × 512 = 786,432</li><li>Table that mixes the heads at the end: 512 × 512 = 262,144</li><li>Together: <b>1,048,576</b> weights in one attention layer, without biases</li></ol>
     </>],
-    ['What is missing: the order', <>
+    ['Positional information', <>
       <p>Look back at the sum. Nowhere did we use the place of a word. If you shuffle the sentence, each word gets the same shares as before. For plain attention, “dog bites man” and “man bites dog” are the same bag of words.</p>
       <p>So the place has to be added, for example by turning queries and keys by an angle that depends on the position. This is called RoPE. See <a href="#positional-encoding">Positional encoding</a>.</p>
     </>],
-    ['The rest of the block', <>
+    ['Feed-forward layer, residuals and normalization', <>
       <p>Attention moves information between words. Then a small network works on each word by itself. One could say: first the words talk, then each one thinks. Two helpers keep it stable:</p>
       <ul><li><b>A shortcut</b> adds the old numbers to the new ones. Nothing gets lost, and the blame finds its way back in training.</li><li><b>Normalising</b> keeps the numbers at a similar size.</li></ul>
       <p>This block is repeated, often dozens of times. Early layers tend to link near and simple things, later ones more complex relations.</p>
     </>],
-    ['The price', <>
+    ['Computational cost', <>
       <p>Every word is compared with every word. That is why long texts are expensive.</p>
       <Cost />
       <p>With the mask only about half of these are needed, but the growth stays the same. This is why so much research goes into cheaper ways:</p>
       <ul><li><b>KV cache:</b> while writing, keys and values of earlier words are kept instead of being worked out again.</li><li><b>Sliding window:</b> each word looks only at the last few thousand.</li><li><b>Shared keys and values:</b> several heads use the same ones, which saves memory.</li><li><b>FlashAttention:</b> exactly the same result, only in an order that suits the chip better.</li></ul>
     </>],
-    ['Write it yourself', <>
+    ['Implementation in Python', <>
       <p>The same three words in Python. Compare the line for “it” with your own sum.</p>
       <Program code={program} output={output} />
       <p><b>Try this:</b> change the query of “it” to [0.5, 2.0]. Now it looks for food, and “milk” gets the largest share. That is the sour milk from the beginning.</p>
     </>],
-    ['What attention does not tell you', <>
+    ['Limits of interpreting attention', <>
       <Find film="self-attention" words={['The conclusion', 'What is really true']} ask="Is this conclusion allowed?" hint="Ask: does the picture show what was looked at, or why the answer came out?" options={['Yes', 'No']} cases={[
         ['Claim 1', [['You see', '“It” gives 68% to “cat” in one head'], ['Claim', 'So the answer was chosen because of the cat']], 1, 'It is a hint, not a proof. There are many heads, many layers and the small networks in between. To prove it you must change something and see if the answer changes.'],
         ['Claim 2', [['You see', 'The text is twice as long'], ['Claim', 'There are about four times as many scores to work out']], 0, 'Twice as many words, each comparing itself with twice as many others: 2 × 2 = 4.'],

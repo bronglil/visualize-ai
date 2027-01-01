@@ -64,7 +64,7 @@ export default function Home() {
             <p className="lead">One moving picture per lesson, explained step by step: first the idea, then an example, then you try it yourself. Plain words, no background needed. With a voice in English or Hindi.</p>
             <a className="btn go" href={`#${next.id}`}>{started ? `Continue: ${next.name}` : 'Start the first lesson'}</a>
             <dl>
-              {[[2, 'courses'], [MAIN.length, 'lessons in detail'], [LS.length - MAIN.length, 'short lessons'], [done.length, 'finished']].map(([v, k]) => (
+              {[[3, 'courses'], [MAIN.length, 'main lessons'], [LS.length - MAIN.length, 'short lessons'], [done.length, 'finished']].map(([v, k]) => (
                 <div key={k}>
                   <dt>{k}</dt>
                   <dd>{v}</dd>
@@ -98,7 +98,7 @@ export default function Home() {
         <>
           <section className="courses">
             <h2>Courses</h2>
-            <p className="shelf-note">Begin with the first one. The second builds on it.</p>
+            <p className="shelf-note">Begin with course 1. Machine Learning can also be taken by itself.</p>
             <div className="cards">
               {TRACKS.map((t, i) => {
                 const all = LS.filter((l) => t.modules.includes(l.g)), main = t.modules.reduce((n, g) => n + COURSES[g].main.length, 0);
@@ -107,9 +107,9 @@ export default function Home() {
                   <a className="card" key={t.slug} href={`#${t.slug}`}>
                     <CourseArt course={t} />
                     <div className="body">
-                      <h3>{i < 2 && <span className="cnum">{i + 1}</span>}{t.title}</h3>
+                      <h3>{i < 3 && <span className="cnum">{i + 1}</span>}{t.title}</h3>
                       <p>{t.about}</p>
-                      <div className="top"><span>{t.modules.length} chapters, {main ? `${main} lessons in detail` : `${all.length} short lessons`}</span><b>{got ? `${got}/${all.length} done` : 'Open →'}</b></div>
+                      <div className="top"><span>{t.modules.length} chapters, {main ? `${main} main and ${all.length - main} short lessons` : `${all.length} short lessons`}</span><b>{got ? `${got}/${all.length} done` : 'Open →'}</b></div>
                       <div className="hp"><u style={{ width: `${(got / all.length) * 100}%` }} /></div>
                     </div>
                   </a>

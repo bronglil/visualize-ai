@@ -1,6 +1,6 @@
 # visualize-ai
 
-An illustrated React site for learning AI, in two courses: How AI works, and Build with AI. 15 lessons explain their subject in detail. In each part the idea is shown with moving pictures, then an example follows, then the reader tries it. 124 short lessons on related subjects belong to the chapters, some of them in an extra collection on programming.
+An illustrated React site for learning AI, in three courses: AI Fundamentals and Language Models, Machine Learning, and AI Engineering. 15 main lessons explain their subject in detail. In each part the idea is shown with moving pictures, then an example follows, then the reader tries it. 124 short lessons on related subjects belong to the chapters, some of them in an extra collection on programming.
 All text is in English. The voice can be English or Hindi.
 
 ## Run it on your computer
@@ -46,7 +46,7 @@ The voices were made with the open-source Kokoro model. The typeface is JetBrain
 
 ## The main lessons
 
-A main lesson is one player (`src/components/Lesson.jsx`): one picture and one row of steps, made by `src/lib/steps.js`. Story, then for each part the idea, the example sentence by sentence, the sums line by line, and the reader's turn. At the end five things to keep and three questions. Write a lesson in `src/data/deep/<lesson>.jsx` and list it in `src/data/deep/index.js`. Programs (`.py`) and their real output (`.out.txt`) lie next to it. The chapters and the learning order are in `src/data/courses.js`.
+A main lesson is one player (`src/components/Lesson.jsx`): one picture and one row of steps, made by `src/lib/steps.js`. Story, then for each part the idea, the example sentence by sentence, the sums line by line, and the reader's turn. At the end five things to keep and three questions. Write a lesson in `src/data/deep/<lesson>.jsx` and list it in `src/data/deep/index.js`. Programs (`.py`) and their real output (`.out.txt`) lie next to it. The courses, chapters, lesson names and the learning order are in `src/data/courses.js`.
 
 - `src/data/deep/parts.js`: for every part the idea and the example with their pictures
 - `films.js` and `films2.js`: the film at the top and the animated cases
