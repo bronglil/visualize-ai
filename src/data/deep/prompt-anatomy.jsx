@@ -71,7 +71,7 @@ Write the reply.`}</pre>
       <p>Look at the ranges: 4% to 62% and 38% to 96%. They overlap. With only five answers each, even “1 of 5 against 4 of 5” is not proof yet.</p>
     </>],
     ['Which remedy for which illness?', <>
-      <Find ask="What helps best?" hint="Is the AI missing knowledge, an example, or is it the wrong tool altogether?" options={['Give the facts', 'Show an example', 'Use a program instead']} cases={[
+      <Find film="prompt-anatomy" ask="What helps best?" hint="Is the AI missing knowledge, an example, or is it the wrong tool altogether?" options={['Give the facts', 'Show an example', 'Use a program instead']} cases={[
         ['Case 1', [['You ask for', 'A reply about our guarantee'], ['You get', '“Our guarantee is 5 years.” (It is 2)']], 0, 'It cannot know your guarantee. Put the rule into the prompt, or let RAG fetch it.'],
         ['Case 2', [['You ask for', 'Product texts “in our style”'], ['You get', 'Correct, but it sounds like a catalogue']], 1, 'Style is hard to describe and easy to show. Give it three of your best texts.'],
         ['Case 3', [['You ask for', 'The sum of 340 invoices'], ['You get', 'A number that is slightly wrong']], 2, 'Exact sums are not a matter of wording. Let a spreadsheet or a tool do it.']]} />

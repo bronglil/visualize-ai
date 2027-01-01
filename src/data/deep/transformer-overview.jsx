@@ -74,7 +74,7 @@ export const transformer = {
       <p>In a real model nobody sets these weights by hand. They come from training, and the three numbers become thousands that have no names.</p>
     </>],
     ['Common misunderstandings', <>
-      <Find ask="True or false?" hint="Go back to what the machine does in one run: text in, chances for one token out." options={['True', 'False']} cases={[
+      <Find film="transformer-overview" words={['The claim', 'What is really true']} ask="True or false?" hint="Go back to what the machine does in one run: text in, chances for one token out." options={['True', 'False']} cases={[
         ['Claim 1', [['Claim', 'The model stores sentences from the internet in a database and looks them up']], 1, 'There are only weights. It can repeat some texts it saw very often, but it has no list of sentences.'],
         ['Claim 2', [['Claim', 'While it writes, every new token can influence all later ones']], 0, 'Each chosen token becomes part of the text and is read in every later run.'],
         ['Claim 3', [['Claim', 'After your chat the weights have changed, so it has learned from you']], 1, 'In normal use the weights stay still. Your words are in the context, not in the weights. A company may use chats for a later training, if its rules allow it.']]} />

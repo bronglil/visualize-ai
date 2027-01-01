@@ -61,7 +61,7 @@ export const tokenization = {
     ['Counting and saving', <>
       <p>Never guess the number of tokens from the number of words when money is involved. Each provider offers a way to count them exactly, and each model counts differently.</p>
       <p><b>An estimate:</b> a page of 500 English words is about 670 tokens. At 3 dollars for a million tokens, 1,000 such pages cost 670 × 1,000 ÷ 1,000,000 × 3 = about <b>2 dollars</b>.</p>
-      <Find ask="What is the best first step?" hint="Ask yourself what is really being sent, and how often." options={['Send less text', 'Count in a program', 'Use the right tokenizer']} cases={[
+      <Find film="tokenization" ask="What is the best first step?" hint="Ask yourself what is really being sent, and how often." options={['Send less text', 'Count in a program', 'Use the right tokenizer']} cases={[
         ['Case 1', [['Problem', 'The bill doubled'], ['You find', 'Each question carries the whole 40-page manual']], 0, 'Send only the matching parts, as RAG does, or store the fixed part in a prompt cache.'],
         ['Case 2', [['Problem', 'A bot must check that texts have at most 160 letters'], ['You find', 'It is wrong in one of ten cases']], 1, 'The model does not see letters. Let a normal program count, it is exact and free.'],
         ['Case 3', [['Problem', 'Your count says 7,900 tokens, the limit is 8,000, yet it is refused'], ['You find', 'You counted with the tool of another company']], 2, 'Every model family cuts differently. Always count with the tool that belongs to the model.']]} />

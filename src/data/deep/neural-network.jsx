@@ -99,7 +99,7 @@ export const neuralNetwork = {
       <Table head={['Data', 'Design', 'The idea']} rows={[['Tables with few columns', 'Often no network at all: boosted trees', 'Simpler, quicker, often just as good'], ['Pictures', 'CNN or vision transformer', 'Looks for the same pattern everywhere'], ['Text', 'Transformer', 'Every word can look at the others'], ['Sound', 'Transformer or CNN on a sound picture', 'Patterns in time and pitch']]} />
     </>],
     ['What goes wrong', <>
-      <Find ask="What is the most likely cause?" hint="Compare the two scores with each other, and with pure guessing." options={['Learned by heart', 'Too small or too short', 'A mistake in the data', 'Nothing is wrong']} cases={[
+      <Find film="neural-network" ask="What is the most likely cause?" hint="Compare the two scores with each other, and with pure guessing." options={['Learned by heart', 'Too small or too short', 'A mistake in the data', 'Nothing is wrong']} cases={[
         ['Case 1', [['Practised examples', '99% right'], ['New examples', '71% right']], 0, 'The big gap gives it away. More data, dropout or stopping earlier will help.'],
         ['Case 2', [['Practised examples', '62% right'], ['New examples', '61% right']], 1, 'It is weak even on what it has seen. Use more circles, train longer, or give it better inputs.'],
         ['Case 3', [['Practised examples', '100% after one minute'], ['New examples', '100% too'], ['Note', 'The file name contains the answer']], 2, 'Too good to be true. The answer had leaked into the input, so the network never had to look at the picture.']]} />

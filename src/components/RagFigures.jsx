@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Fig, num } from './DeepParts.jsx';
+import { CaseStage } from './Film.jsx';
 
 /* interactive pictures for the deep RAG lesson. Everything is worked out here in the browser. */
 const Pick = ({ items, value, onPick, label }) => (
@@ -153,6 +154,7 @@ export function FindFault() {
   return (
     <figure className="dfig">
       <Pick label="Cases" items={['Case 1', 'Case 2', 'Case 3']} value={i} onPick={(n) => { setI(n); setA(null); }} />
+      <CaseStage id="rag" i={i} solved={a === right} />
       <dl className="case"><dt>Question</dt><dd>{q}</dd><dt>Piece found</dt><dd>{found}</dd><dt>Answer</dt><dd>{ans}</dd></dl>
       <p><b>Where is the fault?</b></p>
       <div className="dpick">{PLACE.map((p, n) => <button key={p} className={a === null ? '' : n === right && a === right ? 'yes' : n === a ? 'nope' : ''} onClick={() => setA(n)}>{p}</button>)}</div>

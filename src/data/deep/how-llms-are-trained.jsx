@@ -62,7 +62,7 @@ export const llmTraining = {
       <p><b>Try this:</b> leave out the reading stage. It then answers the one question it practised but knows nothing else. With the reading stage it has both.</p>
     </>],
     ['What training does not do', <>
-      <Find ask="Is this right?" hint="Think about what the model practised in each stage, and when the weights change." options={['Right', 'Wrong']} cases={[
+      <Find film="how-llms-are-trained" words={['The claim', 'What is really true']} ask="Is this right?" hint="Think about what the model practised in each stage, and when the weights change." options={['Right', 'Wrong']} cases={[
         ['Claim 1', [['Claim', 'The model knows everything that happened until this morning']], 1, 'Training ends on a certain day, the cut-off date. It learns about later events only through search or documents.'],
         ['Claim 2', [['Claim', 'After stage 3 it can no longer invent things']], 1, 'It happens less often, but it is still a model that writes what is likely. Check important facts.'],
         ['Claim 3', [['Claim', 'If a fact stood in very many texts, the model is more likely to know it']], 0, 'Frequent facts get many corrections in the same direction. Rare ones get only a few, so that is where most inventions happen.']]} />

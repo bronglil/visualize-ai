@@ -4,6 +4,7 @@ import { COURSES, trackOf } from '../data/courses.js';
 import { DEEP } from '../data/deep/index.js';
 import TopBar from './TopBar.jsx';
 import LevelSwitch from './LevelSwitch.jsx';
+import Film from './Film.jsx';
 
 /* the deep level of a lesson: one long page to read and try */
 export default function DeepPage({ id }) {
@@ -18,13 +19,14 @@ export default function DeepPage({ id }) {
       <div className="deepgrid">
         <nav aria-label="Parts of this lesson">
           <b>In this lesson</b>
-          <ol>{d.sections.map(([h], i) => <li key={h}><button onClick={() => jump(i)}>{h}</button></li>)}</ol>
+          <ol><li><button onClick={() => jump('film')}>Watch it happen</button></li>{d.sections.map(([h], i) => <li key={h}><button onClick={() => jump(i)}>{h}</button></li>)}</ol>
           <span className="by">Powered by Sajid</span>
         </nav>
         <main>
           <div className="crumb"><a href="#home">All courses</a> / <a href={`#${track.slug}`}>{track.title}</a> / <a href={`#${COURSES[lesson.g].slug}`}>{G[lesson.g]}</a></div>
           <div className="deephead"><h1>{lesson.name}, in depth</h1><LevelSwitch id={id} deep /></div>
           <p className="lead2">{d.lead}</p>
+          <section id="part-film" style={{ marginTop: 22 }}><h2>Watch it happen</h2><Film key={id} id={id} /></section>
           <div className="goals"><b>After this you can (about {d.minutes} minutes)</b><ul>{d.goals.map((g) => <li key={g}>{g}</li>)}</ul></div>
           {d.sections.map(([h, body], i) => <section key={h} id={`part-${i}`}><h2><span className="num">{i + 1}</span>{h}</h2>{body}</section>)}
           <section className="goals"><h2>The five things to keep</h2><ul>{d.takeaways.map((t) => <li key={t}>{t}</li>)}</ul></section>

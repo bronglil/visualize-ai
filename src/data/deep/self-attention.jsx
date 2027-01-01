@@ -73,7 +73,7 @@ export const selfAttention = {
       <p><b>Try this:</b> change the query of “it” to [0.5, 2.0]. Now it looks for food, and “milk” gets the largest share. That is the sour milk from the beginning.</p>
     </>],
     ['What attention does not tell you', <>
-      <Find ask="Is this conclusion allowed?" hint="Ask: does the picture show what was looked at, or why the answer came out?" options={['Yes', 'No']} cases={[
+      <Find film="self-attention" words={['The conclusion', 'What is really true']} ask="Is this conclusion allowed?" hint="Ask: does the picture show what was looked at, or why the answer came out?" options={['Yes', 'No']} cases={[
         ['Claim 1', [['You see', '“It” gives 68% to “cat” in one head'], ['Claim', 'So the answer was chosen because of the cat']], 1, 'It is a hint, not a proof. There are many heads, many layers and the small networks in between. To prove it you must change something and see if the answer changes.'],
         ['Claim 2', [['You see', 'The text is twice as long'], ['Claim', 'There are about four times as many scores to work out']], 0, 'Twice as many words, each comparing itself with twice as many others: 2 × 2 = 4.'],
         ['Claim 3', [['You see', 'The window takes a million tokens'], ['Claim', 'So the model uses each of them equally well']], 1, 'A large window only says what fits. Tests have shown that information in the middle of long texts is used less well.']]} />

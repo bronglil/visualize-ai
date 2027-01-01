@@ -64,7 +64,7 @@ export const toolCalling = {
       <p><b>Try this:</b> change “lambda call: False” to “lambda call: True”. Then add a tool of your own, such as add(a, b).</p>
     </>],
     ['Safety: what the prompt cannot do', <>
-      <Find ask="Where does the protection belong?" hint="What would happen if the model made a mistake or had been tricked?" options={['In the prompt', 'In your program']} cases={[
+      <Find film="tool-calling" words={['Without the right protection', 'In the right place']} ask="Where does the protection belong?" hint="What would happen if the model made a mistake or had been tricked?" options={['In the prompt', 'In your program']} cases={[
         ['Case 1', [['Rule', 'The bot may refund at most 50 euros']], 1, 'Check the amount in the tool. A sentence in the prompt can be overlooked or talked away, an “if” cannot.'],
         ['Case 2', [['Rule', 'Customers may see only their own orders']], 1, 'Take the customer number from the login, never from the model’s request. Otherwise someone asks for the number of a stranger.'],
         ['Case 3', [['Rule', 'Use the weather tool only when the weather matters']], 0, 'This is about good behaviour, not about damage. Here the description or the prompt is the right place.']]} />

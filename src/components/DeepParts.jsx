@@ -37,13 +37,15 @@ export function Program({ code, output }) {
 
 /* choose where the fault is: cases = [[name, facts as [[label, text]], right answer, why]] */
 import { useState } from 'react';
-export function Find({ cases, options, ask, hint }) {
+import { CaseStage } from './Film.jsx';
+export function Find({ cases, options, ask, hint, film, words }) {
   const [i, setI] = useState(0);
   const [a, setA] = useState(null);
   const [, facts, right, why] = cases[i];
   return (
     <Fig>
       <Pick label="Cases" items={cases.map((c) => c[0])} value={i} onPick={(n) => { setI(n); setA(null); }} />
+      {film && <CaseStage id={film} i={i} solved={a === right} words={words} />}
       {Array.isArray(facts) ? <dl className="case">{facts.flatMap(([d, t]) => [<dt key={d}>{d}</dt>, <dd key={d + t}>{t}</dd>])}</dl> : facts}
       <p><b>{ask}</b></p>
       <div className="dpick">{options.map((o, n) => <button key={o} className={n !== a ? '' : n === right ? 'yes' : 'nope'} onClick={() => setA(n)}>{o}</button>)}</div>

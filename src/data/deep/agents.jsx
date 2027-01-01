@@ -55,7 +55,7 @@ What is your next step?`}</pre>
       <p>To make it a real agent, replace decide() with a call to a language model: send the history and the list of tools, and read which tool it wants. The loop, the limit and the question to the person stay in your hands.</p>
     </>],
     ['Do you need an agent?', <>
-      <Find ask="What fits best?" hint="Can you write down all the steps before you start?" options={['One call', 'A fixed chain', 'An agent']} cases={[
+      <Find film="agents" words={['The task', 'This is how it runs']} ask="What fits best?" hint="Can you write down all the steps before you start?" options={['One call', 'A fixed chain', 'An agent']} cases={[
         ['Case 1', [['Task', 'Translate this mail into French']], 0, 'No tool, no decision. One call is enough, and it is the cheapest.'],
         ['Case 2', [['Task', 'For every invoice: read the amount, compare it with the order, enter it']], 1, 'The steps are always the same. A fixed chain is quicker, cheaper and can be tested part by part.'],
         ['Case 3', [['Task', 'Find out why the website has been slow since yesterday']], 2, 'Each finding decides where to look next. Nobody can write down the way in advance.']]} />

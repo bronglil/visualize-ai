@@ -70,7 +70,7 @@ export const embeddings = {
       <p>It finds the dog for the cat and the coffee for the tea. Tea and coffee even get exactly 1.00, because in this tiny text they always have the same neighbours. With so little text that is partly luck. Look at “water”, which is as close to cat as “mouse”. More text makes the map better.</p>
     </>],
     ['Traps', <>
-      <Find ask="What is the trap?" hint="Think about what closeness really measures: similar company, not agreement." options={['Close is not the same as agreeing', 'Two different models', 'The text was too long']} cases={[
+      <Find film="embeddings" ask="What is the trap?" hint="Think about what closeness really measures: similar company, not agreement." options={['Close is not the same as agreeing', 'Two different models', 'The text was too long']} cases={[
         ['Case 1', [['Search', '“hotels that allow dogs”'], ['First result', '“We do not allow dogs”']], 0, 'Both sentences are about dogs in hotels, so they lie close together. A reranker or a check by a language model must look at the “not”.'],
         ['Case 2', [['Since yesterday', 'Search results are completely random'], ['Changed', 'New embedding model for the questions']], 1, 'The stored texts still carry numbers from the old model. Turn them all into numbers again.'],
         ['Case 3', [['Search', '“guarantee for the battery”'], ['Not found', 'A 30-page contract that contains it']], 2, 'One list for 30 pages is an average of everything. Cut the contract into pieces first.']]} />
