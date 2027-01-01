@@ -33,6 +33,10 @@ Stop it with Ctrl + C.
 | `src/data` | Lessons, stories, status cards, links and Hindi text |
 | `public/voice` | Recorded narration, one file per lesson and language |
 
+## The writing rule
+
+First say in plain words what happens, then give it its name. Not “Add salt”, but “we add a random number to the password; this number is called a salt”. Show the same thing in the picture. Every fact must be checked against a trusted source.
+
 ## Add a lesson
 
 Copy one of the lessons in `src/data/more.js`, `src/data/advanced.js`, `src/data/start.js` or one of the `src/data/deeper` files, then add its everyday example and extra questions to `src/data/practice.js` and its worked example to one of the `src/data/detail` files. Word meanings are in `src/data/words.js`. Each lesson entry holds the story, steps, quiz, links and Hindi text together.

@@ -163,7 +163,7 @@ export const START = [
   steps: [
     ['The answer is spread out', 'Page 1 says Riya owns Sun Café. Page 9 says Sun Café buys from Hill Farm. Who depends on Hill Farm?', {}, 'पन्ना 1 कहता है कि रिया Sun Café की मालिक है। पन्ना 9 कहता है कि Sun Café, Hill Farm से सामान लेता है। Hill Farm पर कौन निर्भर है?'],
     ['Normal RAG may miss it', 'It finds pages that look like the question. Page 9 matches, but page 1 never mentions Hill Farm, so it may be left out.', { lv: 1 }, 'साधारण RAG सवाल जैसे दिखने वाले पन्ने ढूँढता है। पन्ना 9 मिल जाता है, पर पन्ना 1 में Hill Farm का नाम ही नहीं, इसलिए वह छूट सकता है।'],
-    ['Draw the connections', 'GraphRAG first reads everything and draws a map: people, places and things as dots, and how they are linked as lines.', { m: 'Graph', lv: 1 }, 'GraphRAG पहले सब पढ़कर एक नक्शा बनाता है: लोग, जगहें और चीज़ें बिंदु हैं, और उनके रिश्ते रेखाएँ।'],
+    ['Draw the connections', 'So first everything is read and a map is drawn: people, places and things as dots, and how they are linked as lines. This is called GraphRAG.', { m: 'Graph', lv: 1 }, 'इसलिए पहले सब कुछ पढ़कर एक नक्शा बनाया जाता है: लोग, जगहें और चीज़ें बिंदु हैं, और उनके रिश्ते रेखाएँ। इसे ग्राफ़ रैग कहते हैं।'],
     ['Follow the lines', 'Now start at Hill Farm and follow the lines to Sun Café, then to Riya. The answer is clear.', { lv: 2 }, 'अब Hill Farm से शुरू करो और रेखाओं के साथ Sun Café, फिर रिया तक जाओ। जवाब साफ़ है।'],
     ['Worth it?', 'Compare both. A graph also helps with big questions about all your documents. But building it takes much more AI work.', {}, 'दोनों की तुलना करो। सारे दस्तावेज़ों के बारे में बड़े सवालों में भी ग्राफ़ मदद करता है। पर उसे बनाने में AI की बहुत ज़्यादा मेहनत लगती है।'],
   ],

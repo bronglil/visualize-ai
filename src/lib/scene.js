@@ -20,7 +20,7 @@ export const cast = (s) => Object.fromEntries(s.split('|').map((c) => { const [k
 const marks = (t) => t.toLowerCase().match(/\d[\d.,]*\d|\d|[a-z]{3,}/g) || [];
 const open = (t) => (t.match(/“/g) || []).length > (t.match(/”/g) || []).length;
 export const explain = (text, short) => {
-  const parts = text.split(/(?<=[.!?]”?)\s+(?=[A-Z0-9“−])/).reduce((l, t) => { const a = l.at(-1); a && (open(a) || a.length < 24 || t.length < 24) ? (l[l.length - 1] = `${a} ${t}`) : l.push(t); return l; }, []);
+  const parts = text.split(/(?<=[.!?]”?)\s+(?=[A-Z0-9“−])/).reduce((l, t) => { const a = l.at(-1); a && (open(a) || a.length < 24 || t.length < 24 || /^(This|It|Such|That)\b.{0,40}\b(is|are) (a |an )?.{0,40}$/.test(t) || (/^(This|It|Such)\b/.test(t) && / called /.test(t))) ? (l[l.length - 1] = `${a} ${t}`) : l.push(t); return l; }, []);
   const o = scene(short), has = parts.map((t) => new Set(marks(t))), go = parts.map(() => []);
   const hops = o.go || [], K = parts.length, even = (i) => parts.findIndex((_, k) => Math.floor(((k + 1) * hops.length) / K) > i);
   const same = (m, x) => m === x || (!/\d/.test(m) && (m.length > 4 ? x.startsWith(m.slice(0, 5)) : x.startsWith(m)));

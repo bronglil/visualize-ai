@@ -191,7 +191,7 @@ export const DEEPER1 = [
   steps: [
     ['Big networks cheat', 'A large network can simply memorise its examples. The training mistakes fall, but on new examples it gets worse.', { n: 100 }, 'बड़ा नेटवर्क अपने उदाहरण रट सकता है। ट्रेनिंग की ग़लतियाँ घटती हैं, पर नए उदाहरणों पर वह बिगड़ता है।'],
     ['Stop in time', 'Watch the pink line. When it starts to climb again, stop. This is called early stopping.', { n: 42 }, 'गुलाबी रेखा देखो। जब वह फिर चढ़ने लगे, रुक जाओ। इसे early stopping कहते हैं।'],
-    ['Send some home', 'Dropout switches off random parts of the network in every round. No part can rely on another, so all must learn.', { m: 'Dropout', n: 80 }, 'Dropout हर दौर में नेटवर्क के कुछ हिस्से बंद कर देता है। कोई दूसरे के भरोसे नहीं रह सकता, इसलिए सब सीखते हैं।'],
+    ['Send some home', 'Another trick: switch off random parts of the network in every round. No part can rely on another, so all must learn. This is called dropout.', { m: 'Dropout', n: 80 }, 'एक और तरीक़ा: हर राउंड में नेटवर्क के कुछ हिस्से बेतरतीब बंद कर दो। कोई हिस्सा दूसरे के भरोसे नहीं रह सकता, इसलिए सबको सीखना पड़ता है। इसे ड्रॉपआउट कहते हैं।'],
     ['Show it more', 'More examples help most. For photos you can turn, crop or mirror the ones you have. This is data augmentation.', { m: 'More data' }, 'ज़्यादा उदाहरण सबसे ज़्यादा मदद करते हैं। फ़ोटो हों तो उन्हें घुमाओ, काटो या उलटो। इसे data augmentation कहते हैं।'],
     ['Compare them', 'Try each one and slide the training time. Look at the pink line: that is what counts in real life.', { n: 100 }, 'हर एक आज़माओ और ट्रेनिंग का समय बदलो। गुलाबी रेखा देखो: असल ज़िंदगी में वही मायने रखती है।'],
   ],

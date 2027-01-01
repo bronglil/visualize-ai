@@ -102,7 +102,7 @@ export const DEEPER2 = [
 { id: 'agent-protocols', g: 13, name: 'When agents talk to agents', hook: 'A business card for every agent.', init: { n: 0 },
   steps: [
     ['Different companies', 'Your travel agent needs a hotel’s booking agent. They were built by different people. How can they work together?', {}, 'तुम्हारे यात्रा एजेंट को होटल के बुकिंग एजेंट की ज़रूरत है। दोनों को अलग लोगों ने बनाया है। वे साथ कैसे काम करें?'],
-    ['Show your card', 'In the A2A standard, every agent publishes a card: who I am, what I can do, how to reach me.', { n: 1 }, 'ए टू ए मानक में हर एजेंट एक कार्ड दिखाता है: मैं कौन हूँ, क्या कर सकता हूँ, मुझ तक कैसे पहुँचें।'],
+    ['Show your card', 'So each agent publishes a card: who I am, what I can do, how to reach me. A shared set of rules says what the card looks like. It is called A2A, agent to agent.', { n: 1 }, 'इसलिए हर एजेंट एक कार्ड दिखाता है: मैं कौन हूँ, क्या कर सकता हूँ, मुझसे कैसे बात करो। कार्ड कैसा दिखे, इसके साझा नियम हैं। इन्हें ए टू ए कहते हैं, यानी एजेंट से एजेंट।'],
     ['Hand over a task', 'Your agent sends a task and follows its state: accepted, working, needs an answer, done.', { n: 4 }, 'तुम्हारा एजेंट एक काम भेजता है और उसकी हालत देखता है: स्वीकार, चालू, जवाब चाहिए, पूरा।'],
     ['Not the same as MCP', 'MCP connects an agent to its tools. A2A connects an agent to other agents. They can be used together.', { n: 4 }, 'MCP एजेंट को उसके टूल से जोड़ता है। ए टू ए एजेंट को दूसरे एजेंटों से जोड़ता है। दोनों साथ चल सकते हैं।'],
     ['Polite, but careful', 'Step through it. The other agent works for someone else, so check its offers and share only what is needed.', { n: 6 }, 'एक-एक क़दम देखो। दूसरा एजेंट किसी और के लिए काम करता है, इसलिए उसकी बात जाँचो और सिर्फ़ ज़रूरी बातें बताओ।'],
@@ -160,7 +160,7 @@ export const DEEPER2 = [
 /* ================= AI security and governance ================= */
 { id: 'guardrails', g: 16, name: 'Guardrails', hook: 'Check what goes in and what comes out.', init: { m: 'None', x: 'Normal question' },
   steps: [
-    ['One layer is not enough', 'A shop bot answers customers. A model’s good behaviour alone is not enough: some messages are tricks, some answers are wrong.', { x: 'Normal question' }, 'एक दुकान का बॉट ग्राहकों को जवाब देता है। सिर्फ़ मॉडल के अच्छे व्यवहार पर भरोसा काफ़ी नहीं: कुछ संदेश चालें हैं, कुछ जवाब ग़लत।'],
+    ['One layer is not enough', 'A shop bot answers customers. Good behaviour alone is not enough: some messages are tricks, some answers are wrong. So we build checks around the bot. They are called guardrails.', { x: 'Normal question' }, 'एक दुकान का बॉट ग्राहकों को जवाब देता है। सिर्फ़ अच्छा व्यवहार काफ़ी नहीं: कुछ मैसेज चालाकी होते हैं, कुछ जवाब ग़लत। इसलिए हम बॉट के चारों ओर जाँच लगाते हैं। इन्हें गार्डरेल कहते हैं।'],
     ['Check at the entrance', 'Before the model sees a message, a quick check looks for tricks, private data and things the bot should not discuss.', { m: 'Both checks', x: 'A trick' }, 'मॉडल तक पहुँचने से पहले एक तेज़ जाँच चालें, निजी जानकारी और मना किए हुए विषय ढूँढती है।'],
     ['Check at the exit', 'Before the customer sees an answer, another check looks at it. Is it supported? Does it leak anything? Is the price real?', { x: 'A made-up price' }, 'ग्राहक तक पहुँचने से पहले जवाब की भी जाँच होती है। क्या वह सही है? कुछ गुप्त तो नहीं निकल रहा? दाम असली है?'],
     ['Ask a person', 'For the risky cases, such as big refunds, the bot prepares everything and a person decides.', { x: 'A big refund' }, 'जोखिम वाले मामलों में, जैसे बड़ा रिफ़ंड, बॉट सब तैयार करता है और फ़ैसला इंसान करता है।'],
@@ -200,8 +200,8 @@ export const DEEPER2 = [
   steps: [
     ['A harmless average?', 'A company publishes the average salary of 5 people. Then one joins, and it publishes it again.', {}, 'एक कंपनी 5 लोगों का औसत वेतन बताती है। फिर एक और आता है, और वह फिर औसत बताती है।'],
     ['Now you know too much', 'From the two averages anyone can work out the new person’s exact salary. Removing names did not help.', { lv: 1 }, 'दोनों औसत से कोई भी नए इंसान का सही वेतन निकाल सकता है। नाम हटाने से कुछ नहीं हुआ।'],
-    ['Add a little noise', 'So a random amount is added to each published number. The group is still visible, the single person is not.', { lv: 2, e: 3 }, 'इसलिए हर बताए गए नंबर में थोड़ी बेतरतीब मात्रा जोड़ दी जाती है। समूह दिखता है, अकेला इंसान नहीं।'],
-    ['More noise, more privacy', 'The setting is called epsilon. A small epsilon means a lot of noise and strong privacy, but less exact numbers.', { e: 1 }, 'इस सेटिंग को एप्सिलॉन कहते हैं। छोटा एप्सिलॉन मतलब ज़्यादा शोर और मज़बूत निजता, पर नंबर कम सटीक।'],
+    ['Add a little noise', 'So before a number is published, a small random amount is added to it. This is called noise. The group is still visible, the single person is not.', { lv: 2, e: 3 }, 'इसलिए कोई नंबर बताने से पहले उसमें थोड़ी बेतरतीब मात्रा जोड़ दी जाती है। इसे शोर कहते हैं। समूह दिखता है, अकेला इंसान नहीं।'],
+    ['More noise, more privacy', 'You choose how much is added. This setting is called epsilon. A small epsilon means a lot of noise: strong privacy, but less exact numbers.', { e: 1 }, 'कितना जोड़ना है, यह तुम तय करते हो। इस सेटिंग को एप्सिलॉन कहते हैं। छोटा एप्सिलॉन मतलब ज़्यादा शोर: मज़बूत निजता, पर नंबर कम सटीक।'],
     ['Find the balance', 'Slide it. Phones and statistics offices use this idea, and AI models can be trained with it so they do not memorise single people.', { e: 6 }, 'स्लाइड करो। फ़ोन और सांख्यिकी दफ़्तर इसका इस्तेमाल करते हैं, और AI मॉडल भी ऐसे सिखाए जा सकते हैं ताकि वे किसी एक इंसान को याद न रखें।'],
   ],
   ctl: [{ k: 'e', l: 'Epsilon (small = more private)', a: 1, b: 10, s: 1 }],
@@ -372,8 +372,8 @@ export const DEEPER2 = [
 { id: 'semantic-caching', g: 5, name: 'Saving money: caching and routing', hook: 'Do not pay a professor to say hello.', init: { c: 0, r: 0 },
   steps: [
     ['Every call costs money', 'Your bot gets 1,000 questions a day. Sending all of them to the biggest model is slow and expensive.', { c: 0, r: 0 }, 'तुम्हारे बॉट को रोज़ 1,000 सवाल आते हैं। सब सबसे बड़े मॉडल को भेजना धीमा और महँगा है।'],
-    ['Same meaning, same answer', '“When do you open?” and “What are your hours?” mean the same. A semantic cache finds that and reuses the answer.', { c: 40 }, '“आप कब खुलते हैं?” और “आपका समय क्या है?” का मतलब एक है। सिमैंटिक कैश यह पहचानकर पुराना जवाब दे देता है।'],
-    ['Easy ones to a small model', 'A router looks at the rest. Easy questions go to a small, cheap model. Only hard ones go to the big one.', { r: 70 }, 'राउटर बाकी सवाल देखता है। आसान सवाल छोटे, सस्ते मॉडल को। सिर्फ़ मुश्किल सवाल बड़े को।'],
+    ['Same meaning, same answer', '“When do you open?” and “What are your hours?” mean the same. So we keep finished answers and use them again when the meaning matches. This is called a semantic cache.', { c: 40 }, '“आप कब खोलते हैं?” और “समय क्या है?” का मतलब एक ही है। इसलिए हम तैयार जवाब रख लेते हैं और मतलब मिलने पर फिर इस्तेमाल करते हैं। इसे सिमैंटिक कैश कहते हैं।'],
+    ['Easy ones to a small model', 'A small program looks at the rest. Easy questions go to a small, cheap model, and only hard ones to the big one. This program is called a router.', { r: 70 }, 'बाकी सवाल एक छोटा प्रोग्राम देखता है। आसान सवाल छोटे, सस्ते मॉडल के पास जाते हैं, और सिर्फ़ मुश्किल वाले बड़े के पास। इस प्रोग्राम को राउटर कहते हैं।'],
     ['Have a plan B', 'If a model is down or the answer fails a check, fall back: another model, a fixed text, or a person.', {}, 'कोई मॉडल बंद हो या जवाब जाँच में फ़ेल हो तो दूसरा रास्ता रखो: दूसरा मॉडल, तय वाक्य, या इंसान।'],
     ['Slide both', 'Watch the bill. But careful: “Can I cancel?” and “Can’t I cancel?” look alike. A cache that is too generous gives wrong answers.', { c: 30, r: 60 }, 'दोनों बदलो और बिल देखो। पर ध्यान रहे: “रद्द कर सकता हूँ?” और “रद्द नहीं कर सकता?” मिलते-जुलते हैं। बहुत ढीला कैश ग़लत जवाब देता है।'],
   ],

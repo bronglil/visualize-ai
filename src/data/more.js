@@ -149,7 +149,7 @@ export const MORE = [
   init: { w: 'milk', lv: 0 },
   steps: [
     ['Five lockers', 'We want to store prices by name and find them again quickly, without searching every locker.', {}, 'हमें चीज़ों के दाम नाम से रखने हैं और जल्दी ढूँढने हैं, हर लॉकर देखे बिना।'],
-    ['Turn the name into a number', 'A hash function does some sums on the letters and always gives the same number for the same word.', { lv: 1 }, 'हैश फ़ंक्शन अक्षरों पर कुछ हिसाब करता है और एक ही शब्द के लिए हमेशा एक ही नंबर देता है।'],
+    ['Turn the name into a number', 'We do some sums on the letters, and the same word always gives the same number. Such a calculation is called a hash function.', { lv: 1 }, 'हम अक्षरों पर कुछ हिसाब करते हैं, और एक ही शब्द से हमेशा एक ही नंबर आता है। ऐसे हिसाब को हैश फ़ंक्शन कहते हैं।'],
     ['Go straight there', 'That number is the locker. No searching at all. To find milk later, do the same sum and open the same door.', { lv: 2 }, 'वही नंबर लॉकर है। कोई खोज नहीं। बाद में दूध चाहिए तो वही हिसाब करो और वही दरवाज़ा खोलो।'],
     ['Two in one locker', 'Sometimes two words get the same number. This is a collision. The locker then keeps a short list, and we check that.', { w: 'eggs' }, 'कभी-कभी दो शब्दों का नंबर एक जैसा आता है। इसे टक्कर कहते हैं। तब लॉकर में छोटी सी सूची रहती है और हम उसे देखते हैं।'],
     ['Type your own word', 'See which locker it lands in. Python’s dict works on this idea, which is why looking things up is so fast.', { w: 'tea' }, 'अपना शब्द लिखो और देखो वह किस लॉकर में जाता है। Python का डिक्शनरी इसी विचार पर चलता है, इसीलिए उसमें खोजना इतना तेज़ है।'],
@@ -173,7 +173,7 @@ export const MORE = [
   steps: [
     ['One server is fine', 'A small site has one server that can handle 100 visitors a second. With 80 visitors it copes well.', {}, 'एक छोटी साइट का एक सर्वर है जो हर सेकंड 100 लोगों को संभाल सकता है। 80 लोग हों तो वह आराम से चलता है।'],
     ['Then you go viral', 'Suddenly 240 people arrive every second. One server cannot cope and starts failing.', { r: 240 }, 'अचानक हर सेकंड 240 लोग आने लगते हैं। एक सर्वर नहीं संभाल पाता और गड़बड़ होने लगती है।'],
-    ['Add more servers', 'Two more servers join in. A load balancer stands in front and sends each visitor to one of them.', { n: 3 }, 'दो और सर्वर जुड़ते हैं। आगे एक लोड बैलेंसर खड़ा होता है और हर व्यक्ति को किसी एक सर्वर पर भेजता है।'],
+    ['Add more servers', 'Two more servers join in. In front of them stands a program that sends each visitor to one of the three. It is called a load balancer.', { n: 3 }, 'दो और सर्वर जुड़ते हैं। उनके आगे एक प्रोग्राम खड़ा है, जो हर मेहमान को तीनों में से किसी एक के पास भेजता है। इसे लोड बैलेंसर कहते हैं।'],
     ['If one breaks', 'With 3 servers and one failing, the balancer notices and sends people to the other two. Here that is too few, so keep a spare.', { n: 2 }, 'तीन में से एक सर्वर बिगड़ जाए तो बैलेंसर पहचानकर लोगों को बाकी दो पर भेज देता है। यहाँ दो कम पड़ते हैं, इसलिए एक अतिरिक्त सर्वर रखो।'],
     ['Find the balance', 'Change the visitors and servers. Too few servers fail, but too many cost money for nothing.', { r: 300, n: 4 }, 'लोगों और सर्वरों की गिनती बदलो। कम सर्वर हों तो साइट बिगड़ती है, ज़्यादा हों तो पैसा बेकार जाता है।'],
   ],
@@ -194,8 +194,8 @@ export const MORE = [
   init: { h: 0, lv: 0 },
   steps: [
     ['A long trip each time', 'Every time someone opens your page, the server asks the database. That takes about 200 milliseconds.', {}, 'जब भी कोई पेज खोलता है, सर्वर डेटाबेस से पूछता है। इसमें क़रीब 200 मिलीसेकंड लगते हैं।'],
-    ['Keep a copy nearby', 'A cache is a small, very fast shelf. The first time you fetch something, you leave a copy there.', { lv: 1 }, 'कैश एक छोटी और बहुत तेज़ शेल्फ़ है। पहली बार कुछ लाओ तो उसकी एक कॉपी वहाँ रख दो।'],
-    ['A hit is quick', 'If the copy is there, it is a hit: about 5 milliseconds. If not, it is a miss and you make the long trip.', { h: 60 }, 'कॉपी मिल जाए तो उसे हिट कहते हैं: क़रीब 5 मिलीसेकंड। न मिले तो मिस, और लंबा चक्कर लगाना पड़ता है।'],
+    ['Keep a copy nearby', 'So the first time you fetch something, you leave a copy on a small, very fast shelf. This shelf is called a cache.', { lv: 1 }, 'इसलिए पहली बार कुछ लाते समय उसकी एक नक़ल एक छोटी, बहुत तेज़ शेल्फ़ पर रख दो। इस शेल्फ़ को कैश कहते हैं।'],
+    ['A hit is quick', 'Next time, is the copy there? That is called a hit: about 5 milliseconds. Not there? That is a miss, and you make the long trip.', { h: 60 }, 'अगली बार नक़ल वहाँ है? इसे हिट कहते हैं: क़रीब 5 मिलीसेकंड। नहीं है? यह मिस है, और लंबा चक्कर लगाना पड़ता है।'],
     ['More hits, faster site', 'When 9 out of 10 requests are hits, the average wait drops a lot.', { h: 90 }, 'दस में से नौ बार हिट हो तो औसत इंतज़ार बहुत घट जाता है।'],
     ['The catch: old copies', 'If the price changes, the copy may be out of date. So copies get an expiry time. Slide to compare.', { h: 90, lv: 2 }, 'दाम बदल जाए तो कॉपी पुरानी हो सकती है। इसलिए हर कॉपी की एक समय-सीमा होती है। स्लाइड करके तुलना करो।'],
   ],
@@ -216,7 +216,7 @@ export const MORE = [
   init: { t: 0, w: 1 },
   steps: [
     ['A sudden rush', 'For four seconds, 5 orders arrive every second. One worker can finish only 2 a second.', {}, 'चार सेकंड तक हर सेकंड 5 ऑर्डर आते हैं। एक कर्मचारी हर सेकंड सिर्फ़ 2 पूरे कर सकता है।'],
-    ['Do not turn people away', 'Instead of saying “too busy”, put each order in a line. The customer gets a quick “order received”.', { t: 2 }, '“अभी व्यस्त हैं” कहने की जगह हर ऑर्डर को क़तार में रख दो। ग्राहक को तुरंत “ऑर्डर मिल गया” दिख जाता है।'],
+    ['Do not turn people away', 'Instead of saying “too busy”, put each order in a line. This line is called a queue. The customer gets a quick “order received”.', { t: 2 }, '“समय नहीं है” कहने की जगह हर ऑर्डर को कतार में लगा दो। इस कतार को क्यू कहते हैं। ग्राहक को तुरंत “ऑर्डर मिल गया” का जवाब मिलता है।'],
     ['The line grows', 'After four seconds, 12 orders are waiting. Nothing is lost. They are safe in the queue.', { t: 4 }, 'चार सेकंड बाद 12 ऑर्डर इंतज़ार में हैं। कुछ खोया नहीं। सब क़तार में सुरक्षित हैं।'],
     ['Then it empties', 'When the rush is over, the worker keeps going until the line is empty.', { t: 10 }, 'भीड़ ख़त्म होने पर भी कर्मचारी काम करता रहता है, जब तक क़तार ख़ाली न हो जाए।'],
     ['Add a helper', 'With two workers the line stays much shorter. Slide the time and compare.', { w: 2, t: 4 }, 'दो कर्मचारी हों तो क़तार बहुत छोटी रहती है। समय खिसकाकर तुलना करो।'],
@@ -236,21 +236,22 @@ export const MORE = [
 
 /* ================= Staying secure ================= */
 { id: 'password-hashing', g: 9, name: 'Password hashing', hook: 'How good sites keep passwords they cannot read.',
-  init: { p: 'sunshine', salt: 'No salt', lv: 0 },
+  init: { p: 'sunshine', salt: 'Password only', lv: 0 },
   steps: [
     ['Never store the password', 'If a site keeps your real password and gets hacked, the thief can read it. So good sites never store it.', {}, 'अगर साइट तुम्हारा असली पासवर्ड रखे और हैक हो जाए, तो चोर उसे पढ़ लेगा। इसलिए अच्छी साइटें उसे कभी नहीं रखतीं।'],
-    ['Store a fingerprint', 'A hash turns the password into a jumble. Same password, same jumble. But you cannot turn it back.', { lv: 1 }, 'हैश पासवर्ड को एक उलझे हुए कोड में बदल देता है। वही पासवर्ड, वही कोड। पर उसे वापस नहीं बदल सकते।'],
+    ['Turn it into a jumble', 'The site puts the password through a calculation that only works in one direction. Out comes a jumble, called a hash. The same password always gives the same jumble, but there is no way back.', { lv: 1 }, 'साइट पासवर्ड को ऐसे हिसाब से गुज़ारती है जो सिर्फ़ एक दिशा में चलता है। बाहर एक उलझा हुआ कोड आता है, जिसे हैश कहते हैं। वही पासवर्ड हमेशा वही कोड देता है, पर वापस जाने का कोई रास्ता नहीं।'],
     ['A tiny change matters', 'Change one letter and the whole jumble is different. When you log in, the site compares jumbles.', { p: 'sunshinf' }, 'एक अक्षर बदलो तो पूरा कोड बदल जाता है। लॉगिन करते समय साइट दोनों कोड मिलाकर देखती है।'],
-    ['Add salt', 'Two people with the same password would have the same jumble. A salt, a random extra bit for each person, makes them different.', { p: 'sunshine', salt: 'With salt' }, 'दो लोगों का पासवर्ड एक हो तो कोड भी एक होगा। हर व्यक्ति के लिए अलग सा जोड़, जिसे सॉल्ट कहते हैं, उन्हें अलग बना देता है।'],
-    ['Try a made-up one', 'Type a pretend password, never your real one. Real sites use slow, strong hashes such as Argon2id, so guessing takes ages.', {}, 'एक बनावटी पासवर्ड लिखो, असली कभी नहीं। असली साइटें धीमे और मज़बूत हैश इस्तेमाल करती हैं, ताकि अंदाज़ा लगाने में बहुत समय लगे।'],
+    ['Add a random number', 'Two people with the same password would get the same jumble. So first we add a random number to each password, a different one for each person. This number is called a salt.', { p: 'sunshine', salt: 'Password + random number' }, 'दो लोगों का पासवर्ड एक हो तो कोड भी एक होगा। इसलिए हम पहले हर पासवर्ड के साथ एक बेतरतीब नंबर जोड़ते हैं, हर व्यक्ति के लिए अलग। इसी नंबर को सॉल्ट कहते हैं।'],
+    ['Try a made-up one', 'Type a pretend password, never your real one. Real sites use a calculation that is slow on purpose, for example one called Argon2id. So trying out millions of guesses takes a thief ages.', {}, 'एक बनावटी पासवर्ड लिखो, असली कभी नहीं। असली साइटें जान बूझकर धीमा हिसाब इस्तेमाल करती हैं। इसलिए लाखों अंदाज़े आज़माने में चोर को बहुत समय लगता है।'],
   ],
-  ctl: [{ k: 'p', l: 'Pretend password', txt: 1 }, { k: 'salt', l: 'Protection', o: ['No salt', 'With salt'], set: { lv: 1 } }],
+  ctl: [{ k: 'p', l: 'Pretend password', txt: 1 }, { k: 'salt', l: 'Protection', o: ['Password only', 'Password + random number'], set: { lv: 1 } }],
   view(s) {
-    const S = s.salt === 'With salt', row = (n, salt) => `<div class="doc ${S ? 'good' : ''}"><span><b>${n}</b>${S ? ` <small>salt ${salt}</small>` : ''}</span><code>${s.lv < .5 ? esc(s.p) || '…' : print((S ? salt : '') + s.p)}</code></div>`;
-    return `<div class="v"><p class="mut">What the site stores</p>${row('Asha', 'k7q')}${row('Kabir', 'p2x')}<p class="say ${s.lv < .5 ? 'no' : 'ok'}">${s.lv < .5 ? 'A thief can read both passwords.' : S ? 'Same password, different jumbles. A ready-made list of guesses no longer works.' : 'The password is hidden, but you can tell these two people use the same one.'}</p><p class="mut">A toy hash, for showing the idea only.</p></div>`;
+    const S = s.salt === 'Password + random number', w = esc(s.p) || '…', box = (t, x, c = '') => `<span class="pwb ${c}"><small>${t}</small><b>${x}</b></span>`;
+    const row = (n, salt) => `<div class="pwr"><strong>${n}</strong>${box('password', w, s.lv < .5 ? 'bad' : '')}${S ? `<i>+</i>${box('random number (salt)', salt, 'new')}` : ''}${s.lv < .5 ? '' : `<i>→</i>${box('jumble (hash)', print((S ? salt : '') + s.p), 'out')}`}</div>`;
+    return `<div class="v"><p class="mut">${s.lv < .5 ? 'The site stores the passwords themselves' : S ? 'The site stores only the random number and the jumble' : 'The site stores only the jumble'}</p>${row('Asha', '7381')}${row('Kabir', '2964')}<p class="say ${s.lv < .5 ? 'no' : 'ok'}">${s.lv < .5 ? 'A thief can read both passwords.' : S ? 'Same password, but each got its own random number, the salt. So the jumbles differ, and a ready-made list of guesses no longer works.' : 'The password is hidden, but you can tell these two people use the same one.'}</p><p class="mut">A toy calculation, for showing the idea only.</p></div>`;
   },
-  q: ['What does a salt do?', ['Makes the password longer to type', 'Makes equal passwords look different', 'Unlocks the hash'], 1, 'Each person gets a different random salt, so the same password gives a different result.'],
-  facts: ['Problem Step Result', 'Stored|real passwords|jumbles|salted jumbles', 'Thief can read|everything|nothing useful|nothing useful'],
+  q: ['Why does each password get its own random number, the salt?', ['So that it is longer to type', 'So that equal passwords give different jumbles', 'So that the jumble can be opened again'], 1, 'Each person has a different random number, so even the same password gives a different result.'],
+  facts: ['Problem Step Result', 'Stored|real passwords|jumbles|all different', 'Thief can read|everything|nothing useful|nothing useful'],
   links: [['OWASP: storing passwords safely', 'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html']],
   story: { cast: { p: ['person', 'a', 'Asha', 'coral'], s: ['server', 'c', 'Website'], x: ['person', 'f', 'Thief', 'ink'], m: ['oven', 'b', 'Hash machine'], v: ['safe', 'd', 'Password list'] }, sc: [
     ['A list worth stealing', 'A careless website writes everyone’s password in a list. One night a thief gets in and reads them all.', 'एक लापरवाह वेबसाइट सबके पासवर्ड एक सूची में लिख देती है। एक रात चोर घुसकर सब पढ़ लेता है।', { on: 'psx', go: [['p', 's', 'pass'], ['s', 'x', 'pass']], say: { x: 'Thank you!' }, hi: 'x' }],
@@ -261,7 +262,7 @@ export const MORE = [
   init: { t: 'meet me at noon', k: 3, lv: 0 },
   steps: [
     ['An open postcard', 'A normal message is like a postcard. Everyone who carries it can read it.', {}, 'साधारण संदेश पोस्टकार्ड जैसा है। जो भी उसे ले जाता है, पढ़ सकता है।'],
-    ['Lock it with a key', 'Encryption mixes up the letters using a secret key. Here the key says how many places to shift each letter.', { lv: 1 }, 'एन्क्रिप्शन एक गुप्त चाबी से अक्षरों को बदल देता है। यहाँ चाबी बताती है कि हर अक्षर को कितना आगे खिसकाना है।'],
+    ['Lock it with a key', 'We mix up the letters with the help of a secret key, so that nobody else can read them. This is called encryption. Here the key says how many places each letter moves.', { lv: 1 }, 'हम एक गुप्त चाबी की मदद से अक्षरों को बदल देते हैं, ताकि कोई और न पढ़ सके। इसे एन्क्रिप्शन कहते हैं। यहाँ चाबी बताती है कि हर अक्षर को कितना आगे खिसकाना है।'],
     ['Eve sees only noise', 'Someone listening in the middle sees the locked text. Without the key it makes no sense.', { lv: 2 }, 'बीच में सुनने वाला सिर्फ़ बंद टेक्स्ट देखता है। चाबी के बिना उसका कोई मतलब नहीं निकलता।'],
     ['The key opens it again', 'Your friend has the same key, shifts the letters back and reads the message.', { lv: 3 }, 'तुम्हारे दोस्त के पास वही चाबी है। वह अक्षरों को वापस खिसकाकर संदेश पढ़ लेता है।'],
     ['Change the key', 'This toy has only 25 keys, so it is easy to break. Real encryption, like the https in your browser, has far too many keys to try.', { k: 11 }, 'इस खिलौने में सिर्फ़ 25 चाबियाँ हैं, इसलिए यह आसानी से टूट जाता है। असली एन्क्रिप्शन में इतनी चाबियाँ होती हैं कि सब आज़माना नामुमकिन है।'],

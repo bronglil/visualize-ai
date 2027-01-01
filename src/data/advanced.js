@@ -53,11 +53,11 @@ export const ADVANCED = [
 
 { id: 'quantization', g: 10, name: 'Quantization', hook: 'Shrink a model by rounding its numbers.', init: { b: 16 },
   steps: [
-    ['Numbers take space', 'A model is billions of numbers. Stored with 16 bits each, a 7-billion model needs about 14 gigabytes.', {}, 'मॉडल अरबों नंबरों से बना है। हर नंबर 16 बिट में रखो तो 7 अरब वाले मॉडल को क़रीब 14 गीगाबाइट चाहिए।'],
+    ['Numbers take space', 'A model is billions of numbers. A computer stores each one as a row of zeros and ones, called bits. With 16 bits for each number, 7 billion numbers need about 14 gigabytes.', {}, 'मॉडल अरबों नंबरों से बना है। कंप्यूटर हर नंबर को शून्य और एक की कतार में रखता है, जिन्हें बिट कहते हैं। हर नंबर के लिए 16 बिट हों तो 7 अरब नंबरों को क़रीब 14 गीगाबाइट चाहिए।'],
     ['Round them a little', 'With 8 bits, each number snaps to one of 256 steps. The model halves in size and barely changes.', { b: 8 }, '8 बिट में हर नंबर 256 में से किसी एक सीढ़ी पर बैठ जाता है। मॉडल आधा हो जाता है और लगभग वैसा ही रहता है।'],
     ['Round them a lot', 'With 4 bits there are only 16 steps. It needs a quarter of the space and often still works well.', { b: 4 }, '4 बिट में सिर्फ़ 16 सीढ़ियाँ हैं। जगह एक चौथाई लगती है और अक्सर काम फिर भी अच्छा चलता है।'],
     ['Too far', 'With 2 bits there are only 4 steps. Too much detail is lost and answers get noticeably worse.', { b: 2 }, '2 बिट में सिर्फ़ 4 सीढ़ियाँ हैं। बहुत सी बारीकी खो जाती है और जवाब बिगड़ने लगते हैं।'],
-    ['Find the trade-off', 'Slide the bits. Quantization is how big models fit on a laptop or phone. Always test yours afterwards.', { b: 4 }, 'बिट बदलकर देखो। इसी से बड़े मॉडल लैपटॉप या फ़ोन में समा पाते हैं। बाद में हमेशा जाँच करो।'],
+    ['Find the trade-off', 'Slide the bits. This rounding is called quantization, and it is how big models fit on a laptop or phone. Always test yours afterwards.', { b: 4 }, 'बिट बदलकर देखो। इस तरह गोल करने को क्वांटाइज़ेशन कहते हैं। इसी से बड़े मॉडल लैपटॉप या फ़ोन में समा पाते हैं। बाद में हमेशा जाँच करो।'],
   ],
   ctl: [{ k: 'b', l: 'Bits for each number', a: 2, b: 16, s: 1 }],
   view(s, w) { const b = R(s.b), n = 2 ** b, f = (t) => .5 + .42 * Math.sin(t * 6.5) * Math.cos(t * 2), q = (v) => Math.round(v * (n - 1)) / (n - 1), X = (t) => 14 + t * (w - 28), Y = (v) => 176 - v * 160; return V(svg(w, cv((t) => [X(t), Y(f(t))], 120, LINE, 6) + cv((t) => [X(t), Y(q(f(t)))], 400, BLUE, 4), 184), mut('Pale line: the exact numbers. Blue: after rounding.'), bar('Size', b / 16, 'hit', (7 * b / 8).toFixed(1)), mut(`Gigabytes for 7 billion numbers. ${n.toLocaleString('en')} possible values each.`)); },
@@ -127,8 +127,8 @@ export const ADVANCED = [
 { id: 'mixture-of-experts', g: 11, name: 'Mixture of experts', hook: 'A huge model that only wakes the parts it needs.', init: { t: 'A maths question', lv: 0 },
   steps: [
     ['Everyone works on everything', 'In a normal model, every part works on every word. Bigger models know more, but each word costs more.', {}, 'साधारण मॉडल में हर हिस्सा हर शब्द पर काम करता है। बड़ा मॉडल ज़्यादा जानता है, पर हर शब्द महँगा पड़ता है।'],
-    ['Split it into experts', 'A mixture of experts has many smaller networks side by side. Here there are eight.', { lv: 1 }, 'मिक्सचर ऑफ़ एक्सपर्ट्स में कई छोटे नेटवर्क साथ-साथ होते हैं। यहाँ आठ हैं।'],
-    ['A router picks two', 'For each word, a small router chooses the best two. The other six rest.', { lv: 2 }, 'हर शब्द के लिए एक छोटा राउटर सबसे अच्छे दो चुनता है। बाकी छह आराम करते हैं।'],
+    ['Split it into experts', 'Instead of one large network, put many smaller ones side by side, here eight. Each one is called an expert, and the whole thing a mixture of experts.', { lv: 1 }, 'एक बड़े नेटवर्क की जगह कई छोटे नेटवर्क साथ-साथ रखो, यहाँ आठ। हर एक को एक्सपर्ट कहते हैं, और पूरी चीज़ को मिक्सचर ऑफ़ एक्सपर्ट्स।'],
+    ['Two are chosen', 'For each word, a small helper chooses the two experts that fit best. This helper is called the router. The other six rest.', { lv: 2 }, 'हर शब्द के लिए एक छोटा सहायक सबसे सही दो एक्सपर्ट चुनता है। इस सहायक को राउटर कहते हैं। बाकी छह आराम करते हैं।'],
     ['Big brain, small bill', 'The model has the knowledge of eight experts but does the work of two. All eight must still fit in memory.', { lv: 3 }, 'मॉडल के पास आठ का ज्ञान है पर मेहनत दो जितनी। फिर भी आठों को मेमरी में रखना पड़ता है।'],
     ['Try other words', 'See the choice change. Real experts are not neat subjects like these. They are learned and often hard to describe.', { lv: 3 }, 'दूसरा विषय चुनकर देखो। असली एक्सपर्ट ऐसे साफ़ विषयों में नहीं बँटे होते। वे ख़ुद सीखे जाते हैं और अक्सर समझाना मुश्किल होता है।'],
   ],
@@ -201,8 +201,8 @@ export const ADVANCED = [
   steps: [
     ['Two kinds of search', 'You ask: “error E42 on my kettle”. Keyword search matches exact words. Meaning search matches ideas.', {}, 'तुम पूछते हो: “error E42 on my kettle”। शब्द वाली खोज एक जैसे शब्द देखती है। मतलब वाली खोज विचार देखती है।'],
     ['Each has a blind spot', 'Meaning search may miss the exact code E42. Keyword search may miss a page that says “fault” instead of “error”.', { m: 'Meaning', lv: 1 }, 'मतलब वाली खोज से E42 कोड छूट सकता है। शब्द वाली खोज से वह पन्ना छूट सकता है जिसमें error की जगह fault लिखा है।'],
-    ['Use both', 'Hybrid search runs both and merges the lists, so fewer good pages are missed.', { m: 'Both' }, 'हाइब्रिड खोज दोनों चलाकर सूचियाँ मिला देती है, इसलिए अच्छे पन्ने कम छूटते हैं।'],
-    ['Then rerank', 'A slower, more careful model reads the question together with each candidate and puts the best on top.', { m: 'Both, reranked' }, 'फिर एक धीमा पर सावधान मॉडल सवाल के साथ हर पन्ने को पढ़ता है और सबसे अच्छे को ऊपर रखता है।'],
+    ['Use both', 'So run both searches and join the two lists. Then fewer good pages are missed. This is called hybrid search.', { m: 'Both' }, 'इसलिए दोनों खोज चलाओ और दोनों सूचियाँ जोड़ दो। तब कम अच्छे पन्ने छूटते हैं। इसे हाइब्रिड सर्च कहते हैं।'],
+    ['Then rerank', 'A slower, more careful model then reads the question together with each page found, and puts the best on top. This is called reranking.', { m: 'Both, reranked' }, 'फिर एक धीमा, ज़्यादा सावधान मॉडल सवाल को हर मिले हुए पन्ने के साथ पढ़ता है, और सबसे अच्छे को ऊपर रखता है। इसे रीरैंकिंग कहते हैं।'],
     ['Compare all four', 'Watch where the right page lands. We rerank only the top few, because reading everything carefully is too slow.', {}, 'चारों की तुलना करो और देखो सही पन्ना कहाँ आता है। हम सिर्फ़ ऊपर के कुछ पन्ने दोबारा जाँचते हैं, क्योंकि सब पढ़ना बहुत धीमा है।'],
   ],
   ctl: [{ k: 'm', l: 'Search method', o: ['Words', 'Meaning', 'Both', 'Both, reranked'], set: { lv: 1 } }],

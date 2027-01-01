@@ -45,7 +45,7 @@ export const WORDS = {
   'safetensors': 'A model file format that holds only numbers, so nothing can run when you open it.',
   'encryption': 'Scrambling a message so only someone with the key can read it.',
   'hash': 'A scrambled fingerprint of some text that cannot be turned back.',
-  'salt': 'A random extra added to each password before it is scrambled.',
+  'salt': 'A random number added to each password before it is turned into a jumble. Each person has a different one.',
   'cache': 'A small, fast store for things you need often.',
   'queue': 'A waiting line: first in, first out.',
   'list': 'A Python box that keeps things in order.',
