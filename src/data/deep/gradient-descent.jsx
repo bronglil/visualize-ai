@@ -1,5 +1,5 @@
-import { Curve, Descend, TwoKnobs } from '../../components/LearnFigures.jsx';
-import { Find, Program, Table } from '../../components/DeepParts.jsx';
+import { Curve, Descend, TurnKnob, TwoKnobs } from '../../components/LearnFigures.jsx';
+import { Check, Find, Program, Table } from '../../components/DeepParts.jsx';
 import program from './gradient-descent.py?raw';
 import output from './gradient-descent.out.txt?raw';
 
@@ -26,12 +26,17 @@ export const gradientDescent = {
       <p>Mathematics gives the exact value without trying. For our loss the rule is: slope = average of 2 × mistake × km.</p>
       <ol className="calc"><li>Ride 1: 2 × (−2) × 1 = −4</li><li>Ride 2: 2 × (−4) × 2 = −16</li><li>Ride 3: 2 × (−6) × 3 = −36</li><li>Average: −56 ÷ 3 = <b>−18.67</b></li></ol>
       <p>A minus sign means: the loss falls when the knob goes up. So go up. A plus sign means go down. We always move <b>against</b> the slope.</p>
+      <p><b>Turn it yourself</b> and watch the sign of the slope:</p>
+      <TurnKnob />
+      <Check q="at w = 3 the slope is +9.33. What should you do, and why?">Turn the knob down. The plus sign says that the loss rises when w goes up, so the bottom lies in the other direction, at 2.</Check>
     </>],
     ['Two steps by hand', <>
       <p>The whole method is one line: <b>new knob = old knob − learning rate × slope</b>. We take a learning rate of 0.05.</p>
       <Table head={['Step', 'New knob', 'Loss there', 'Slope there']} rows={[['start', '0', '18.67', '−18.67'], ['1', '0 − 0.05 × (−18.67) = 0.93', '5.31', '−9.96'], ['2', '0.93 − 0.05 × (−9.96) = 1.43', '1.51', '−5.31']]} />
       <p>Look at the slope: it shrinks by itself, because the ground gets flatter near the bottom. So the steps get smaller although we never changed the learning rate.</p>
+      <p>Choose rate 0.05, press <b>One step</b> twice and compare with the table. The sum of each step is shown.</p>
       <Descend />
+      <Check q="the slope at the start is −18.67. Where does a rate of 0.22 land after one step?">At 0 − 0.22 × (−18.67) = 4.11. The goal is 2, so it has jumped far past it, and it is now even further away than at the start (2.11 instead of 2). The next step is larger still.</Check>
       <p className="note"><b>Remember:</b> if a loss suddenly becomes huge, or the screen shows NaN (“not a number”), the first suspect is a learning rate that is too high.</p>
     </>],
     ['Many knobs at once', <>

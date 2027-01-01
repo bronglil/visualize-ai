@@ -1,0 +1,11 @@
+1. think: I do not know which days are free.
+   act:   read_calendar 
+   see:   ['Wed', 'Fri']
+2. think: Wed is free. Is the dentist open?
+   act:   dentist_open {'day': 'Wed'}
+   see:   False
+3. think: Fri is free. Is the dentist open?
+   act:   dentist_open {'day': 'Fri'}
+   see:   True
+4. think: Fri works for both.
+   stop and ask: Shall I book Fri?

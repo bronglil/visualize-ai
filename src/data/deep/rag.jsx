@@ -1,5 +1,5 @@
-import { Angle, Cutting, FindFault, HowMany, Searches, TwoJobs } from '../../components/RagFigures.jsx';
-import { Program } from '../../components/DeepParts.jsx';
+import { Angle, Cutting, FindFault, Follow, HowMany, Searches, TwoJobs } from '../../components/RagFigures.jsx';
+import { Check, Program } from '../../components/DeepParts.jsx';
 import program from './rag.py?raw';
 
 /* The deep level of the RAG lesson. Sections: [heading, content] */
@@ -52,6 +52,20 @@ export const rag = {
       <Searches />
       <p>How do you merge two lists whose points mean different things? Forget the points and use only the places. Each page gets 1 ÷ (60 + its place) from every list, and you add them up. This is called reciprocal rank fusion. A page that is fairly high on both lists beats one that is high on only one.</p>
       <p>After that, many systems add a <b>reranker</b>: a slower model that reads the question together with each of, say, the best 50 pieces and puts them in a better order.</p>
+    </>],
+    ['Follow one question by hand', <>
+      <p>Take “My kettle shows E42” and the shop’s six pages. In the simplest keyword search, a page gets points for each word of the question that stands on it. Rare words count more:</p>
+      <p><b>points = ln(1 + (pages without the word + 0.5) ÷ (pages with it + 0.5))</b></p>
+      <ol className="calc">
+        <li><b>“My”</b> is a small word and is ignored.</li>
+        <li><b>“kettle”</b> stands on 1 of 6 pages: ln(1 + 5.5 ÷ 1.5) = <b>1.54</b></li>
+        <li><b>“shows”</b> stands on no page: 0</li>
+        <li><b>“E42”</b> stands on 1 page: again <b>1.54</b></li>
+        <li><b>Kettle help</b> gets 1.54 + 1.54 = <b>3.08</b>. All other pages get 0</li>
+      </ol>
+      <p>Now change the question and see what happens. Try “Are you open on Saturday?”, and then “Can I get a refund?”.</p>
+      <Follow />
+      <Check q="“refund” finds nothing, although there is a page called “Refunds”. Why?">To the computer, “refund” and “refunds” are two different words. Real search programs cut words down to their stem, or add meaning search, which knows that they belong together.</Check>
     </>],
     ['What the model really receives', <>
       <p>Nothing magic happens at the end. The program writes one long message and sends it. This is all the model sees:</p>

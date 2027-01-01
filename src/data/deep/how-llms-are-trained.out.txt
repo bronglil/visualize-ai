@@ -1,0 +1,5 @@
+new model       loss 2.77
+after reading   loss 0.23
+    how do i boil an egg ? how do i store an egg ? how
+after practising answers
+    how do i boil an egg ? put it in hot water .

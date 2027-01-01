@@ -1,5 +1,5 @@
 import { Bytes, Joining } from '../../components/WordFigures.jsx';
-import { Find, Program, Table } from '../../components/DeepParts.jsx';
+import { Check, Find, Program, Table } from '../../components/DeepParts.jsx';
 import program from './tokenization.py?raw';
 import output from './tokenization.out.txt?raw';
 
@@ -17,7 +17,9 @@ export const tokenization = {
       <p>The method is called byte-pair encoding, or BPE. Start with single letters. Count which two neighbours occur together most often. Join them into a new piece. Repeat.</p>
       <p>Our tiny text holds the words play (8 times), played (6), player (5), stay (7), stayed (3) and payer (2).</p>
       <ol className="calc"><li>“a” and “y” are neighbours in every single word: 8 + 6 + 5 + 7 + 3 + 2 = <b>31</b> times. Join them: <b>ay</b></li><li>Next come “p” and “l”: 8 + 6 + 5 = <b>19</b> times. Join them: <b>pl</b></li><li>Now “pl” and “ay” stand side by side 19 times. Join them: <b>play</b></li></ol>
+      <p>Move the slider to round 1, 2 and 3 and compare. You see the four most frequent pairs each time.</p>
       <Joining />
+      <Check q="after round 1, why does nobody count “a” + “y” any more?">Because they are no longer two pieces. “ay” is now one piece and can itself become a neighbour, for example in “pl” + “ay”.</Check>
       <p>Nobody told the computer that “play” is a word. It appeared because it is frequent. Real tokenizers do the same with billions of words and tens of thousands of rounds.</p>
       <p className="note"><b>Look closely:</b> after round 4 you also get the piece “playe”. It is frequent, but it means nothing. Tokens follow counting, not grammar.</p>
     </>],

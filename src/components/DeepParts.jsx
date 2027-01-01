@@ -51,3 +51,7 @@ export function Find({ cases, options, ask, hint }) {
     </Fig>
   );
 }
+
+export const Check = ({ q, children }) => <details className="check"><summary>Check yourself: {q}</summary><p>{children}</p></details>;
+export const num = (v, d = 2) => (Math.abs(v) < 0.5 / 10 ** d ? (0).toFixed(d) : v.toFixed(d).replace('-', '−'));
+export const par = (v, d = 2) => (v < 0 ? `(${num(v, d)})` : num(v, d));

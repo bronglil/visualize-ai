@@ -1,0 +1,10 @@
+short prompt: 1 of 5 pass everything (true share probably 4% to 62%)
+    at most 10 words     2 of 5
+    names the shop       1 of 5
+    says when it opens   1 of 5
+    no empty praise      3 of 5
+full prompt: 4 of 5 pass everything (true share probably 38% to 96%)
+    at most 10 words     5 of 5
+    names the shop       5 of 5
+    says when it opens   4 of 5
+    no empty praise      5 of 5

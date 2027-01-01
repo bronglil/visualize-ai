@@ -1,5 +1,5 @@
 import { AskAround, Cost, Mask, Scale } from '../../components/WordFigures.jsx';
-import { Find, Program, Table } from '../../components/DeepParts.jsx';
+import { Check, Find, Program, Table } from '../../components/DeepParts.jsx';
 import program from './self-attention.py?raw';
 import output from './self-attention.out.txt?raw';
 
@@ -29,7 +29,9 @@ export const selfAttention = {
         <li><b>Mix</b> the values (10, 0), (0, 10) and (2, 2) by these shares: 0.68 × 10 + 0.08 × 0 + 0.24 × 2 = about 7.3, and in the same way about 1.3 for the second number</li>
       </ol>
       <p>“It” is now (7.3, 1.3): clearly an animal. The word has changed its meaning by looking around.</p>
+      <p>Here are the same sums, live. Turn the query and see: <b>if “it” looks for something else, then its meaning changes</b>.</p>
       <AskAround />
+      <Check q="set both sliders to 0. Why does each word get 33%?">A query of (0, 0) asks for nothing, so every score is 0. Three equal scores give three equal shares, whatever the words are.</Check>
       <p>As a formula, this is the best-known line in modern AI:</p>
       <pre className="code">{`Attention(Q, K, V) = softmax( Q × Kᵀ ÷ √d ) × V`}</pre>
       <p>Read it from the inside out: compare all queries with all keys, divide, turn into shares, mix the values. You have just done every part of it.</p>
@@ -42,6 +44,7 @@ export const selfAttention = {
     ['No looking ahead', <>
       <p>A chatbot writes from left to right. While it chooses a word, the later words do not exist. In training, however, the whole sentence lies on the table. So the later words are covered with a <b>mask</b>: their scores are set to minus infinity, and softmax turns that into exactly 0%.</p>
       <Mask />
+      <Check q="with the mask, why does “The” always have 100% on itself?">It is the first word. Nothing stands before it, so it is the only word it may look at, and the shares must add up to 100%.</Check>
       <p>Models that only understand a finished text, for example to sort or to search, may look in both directions. BERT is the best-known of these.</p>
     </>],
     ['Many heads', <>

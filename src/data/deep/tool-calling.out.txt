@@ -1,0 +1,10 @@
+{"tool": "get_weather", "input": {"city": "Oslo"}}
+   -> ok: -4 degrees
+{"tool": "get_weather", "input": {"town": "Oslo"}}
+   -> error: the field city is missing
+{"tool": "get_weather", "input": {"city": "Atlantis"}}
+   -> error: I do not know Atlantis. Known: Oslo, Paris, Delhi
+{"tool": "delete_mail", "input": {"number": "7"}}
+   -> error: number must be int, not str
+{"tool": "delete_mail", "input": {"number": 7}}
+   -> error: the person said no

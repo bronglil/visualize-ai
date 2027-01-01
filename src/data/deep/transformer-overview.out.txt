@@ -1,0 +1,4 @@
+cat drinks -> 'drinks' now means [0.98, 0.0, 1.02]
+    cat 2%  dog 2%  drinks 2%  milk 93%  water 2%
+dog drinks -> 'drinks' now means [0.0, 0.98, 1.02]
+    cat 2%  dog 2%  drinks 2%  milk 2%  water 93%

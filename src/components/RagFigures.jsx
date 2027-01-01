@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { num } from './DeepParts.jsx';
 
 /* interactive pictures for the deep RAG lesson. Everything is worked out here in the browser. */
 const Pick = ({ items, value, onPick, label }) => (
@@ -157,5 +158,25 @@ export function FindFault() {
       <div className="dpick">{PLACE.map((p, n) => <button key={p} className={a === null ? '' : n === right && a === right ? 'yes' : n === a ? 'nope' : ''} onClick={() => setA(n)}>{p}</button>)}</div>
       <p role="status">{a === null ? 'Decide first, then press.' : a === right ? `Right. ${why}` : 'Not there. Compare the piece that was found with the question, and then with the answer.'}</p>
     </figure>
+  );
+}
+
+/* follow one question of your own: rare words give points */
+export const rare = (w) => { const n = BAG.filter((b) => b.includes(w)).length; return n ? Math.log(1 + (BAG.length - n + 0.5) / (n + 0.5)) : 0; };
+export function Follow() {
+  const [q, setQ] = useState('My kettle shows E42');
+  const ws = [...new Set((q.toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => !SMALL.has(w)))].slice(0, 8);
+  const rows = DOCS.map(([t], i) => { const hit = ws.filter((w) => BAG[i].includes(w)); return { t, i, hit, s: hit.reduce((a, w) => a + rare(w), 0) }; }).sort((a, b) => b.s - a.s);
+  const top = rows.filter((r) => r.s > 0).slice(0, 2);
+  return (
+    <Fig note="A simplified keyword search, worked out live. Real BM25 also looks at how often a word occurs and how long the page is.">
+      <label>Ask the shop in your own words<input type="text" value={q} maxLength="60" onChange={(e) => setQ(e.target.value)} /></label>
+      <p><b>Step 1. Points for each word.</b> The rarer, the more.</p>
+      <div className="wlist four" style={{ marginBottom: 14 }}>{ws.length ? ws.map((w) => { const n = BAG.filter((b) => b.includes(w)).length; return <div key={w} className={n ? 'ok' : ''}><span>{w}</span><i>{num(rare(w))}</i><small>{n ? `on ${n} of 6 pages` : 'on no page'}</small></div>; }) : <div><span>no useful word yet</span></div>}</div>
+      <p><b>Step 2. Add them up for each page.</b></p>
+      <div className="wlist">{rows.map((r) => <div key={r.t} className={top.includes(r) ? 'ok' : ''}><span>{r.t}</span><i>{num(r.s)}</i><small>{r.hit.length ? r.hit.map((w) => `${w} ${num(rare(w))}`).join(' + ') : 'no word found'}</small></div>)}</div>
+      <p><b>Step 3. Send the best pages with the question.</b></p>
+      <pre className="code">{top.length ? `Answer only from the sources below.\n\n${top.map((r, k) => `[${k + 1}] ${r.t}: ${DOCS[r.i][1]}`).join('\n')}\n\nQuestion: ${q}` : 'Nothing was found. A good program now says so, and does not ask the model to guess.'}</pre>
+    </Fig>
   );
 }

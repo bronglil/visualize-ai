@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bars, Fig, Pick, Slide } from './DeepParts.jsx';
+import { Bars, Fig, Pick, Slide, num, par } from './DeepParts.jsx';
 
 /* ---------- tokens ---------- */
 const TEXT = { play: 8, played: 6, player: 5, stay: 7, stayed: 3, payer: 2 };
@@ -11,7 +11,7 @@ const STEPS = (() => {
     for (const [k, p] of Object.entries(w)) for (let i = 0; i + 1 < p.length; i++) { const q = `${p[i]}\u0000${p[i + 1]}`; c.set(q, (c.get(q) || 0) + TEXT[k]); }
     let best = null; for (const e of c) if (!best || e[1] > best[1]) best = e;
     if (!best || best[1] < 2) break;
-    const rule = best[0].split('\u0000'); w = Object.fromEntries(Object.entries(w).map(([k, p]) => [k, glue(p, rule)])); out.push({ w, rule, n: best[1] });
+    const rule = best[0].split('\u0000'); w = Object.fromEntries(Object.entries(w).map(([k, p]) => [k, glue(p, rule)])); out.push({ w, rule, n: best[1], top: [...c].sort((a, b) => b[1] - a[1]).slice(0, 4) });
   }
   return out;
 })();
@@ -25,6 +25,7 @@ export function Joining() {
     <Fig note="Worked out live from this tiny text of 31 words.">
       <Slide label="Rounds of joining" value={n} set={setN} min={0} max={STEPS.length - 1} />
       <p>{s.rule ? <>Round {n}: the most frequent pair is <b>{s.rule[0]}</b> + <b>{s.rule[1]}</b>, seen {s.n} times. Join it.</> : 'Before we start, every letter is a piece of its own.'}</p>
+      {s.top && <div className="wlist four" style={{ marginBottom: 14 }}>{s.top.map(([q, c], i) => <div key={q} className={i ? '' : 'ok'}><span>{q.replace('\u0000', ' + ')}</span><i>{c} times</i><small>{i ? 'not now' : 'joined'}</small></div>)}</div>}
       <div className="tlist">{Object.entries(s.w).map(([k, p]) => <div key={k}><small>{TEXT[k]} times</small><Chips parts={p} /></div>)}</div>
       <label>Now cut a word of your own with these rules<input type="text" value={t} maxLength="16" onChange={(e) => setT(e.target.value)} /></label>
       <p>{word ? <><Chips parts={cut(word, n)} /> {cut(word, n).length} piece{cut(word, n).length === 1 ? '' : 's'}</> : 'Type a word with the letters a to z.'}</p>
@@ -101,6 +102,7 @@ export function AskAround() {
       <p>What is “it” looking for?</p>
       <Slide label="An animal that can be tired" value={q[0]} show={q[0].toFixed(1)} set={(v) => setQ([v, q[1]])} min={-1} max={3} step={0.1} />
       <Slide label="A food that can be sour" value={q[1]} show={q[1].toFixed(1)} set={(v) => setQ([q[0], v])} min={-1} max={3} step={0.1} />
+      <div className="wlist">{KEY.map(([n, k], i) => <div key={n}><span>“it” asks “{n}”</span><small>{num(q[0], 1)} × {k[0]} + {num(q[1], 1)} × {k[1]} = {num(s[i])}</small><small>÷ 1.41 = {num(s[i] / Math.SQRT2)}</small><i>share <b>{Math.round(w[i] * 100)}%</b></i></div>)}</div>
       <Bars items={KEY.map(([n], i) => [n, w[i]])} />
       <p>New meaning of “it”: <b>{out[0].toFixed(1)}</b> parts animal, <b>{out[1].toFixed(1)}</b> parts food.</p>
     </Fig>
@@ -142,6 +144,34 @@ export function Cost() {
       <Pick label="Length of the text" items={['500 tokens', '1,000', '2,000', '8,000', '100,000']} value={k} onPick={setK} />
       <p>Every token with every token: {f(n)} × {f(n)}</p><p className="big">{f(n * n)}</p>
       <p>scores, in each head of each layer. Twice the text means four times the scores.</p>
+    </Fig>
+  );
+}
+
+/* one real learning step for a word: the word2vec rule with one true and one false neighbour */
+const V0 = { cat: [0.2, 0.4], fur: [0.6, -0.2], cup: [0.5, 0.6] };
+const sq = (z) => 1 / (1 + Math.exp(-z));
+export const pull = (v) => {
+  const log = []; const n = { cat: [...v.cat], fur: [...v.fur], cup: [...v.cup] };
+  for (const [o, t] of [['fur', 1], ['cup', 0]]) {
+    const c = n.cat, u = n[o], d = dot(c, u), p = sq(d), e = t - p;
+    n.cat = c.map((x, i) => x + e * u[i]); n[o] = u.map((x, i) => x + e * c[i]);
+    log.push({ o, t, c, u, d, p, e, now: n.cat });
+  }
+  return { v: n, log };
+};
+export function LearnWord() {
+  const [s, setS] = useState({ v: V0, log: null, n: 0 });
+  const run = (k) => setS((o) => { let r = { v: o.v }; for (let i = 0; i < k; i++) r = pull(r.v); return { ...r, n: o.n + k }; });
+  const m = Math.max(1, ...Object.values(s.v).flat().map(Math.abs)), at = ([x, y]) => [150 + (x / m) * 120, 105 - (y / m) * 85];
+  return (
+    <Fig note="This is the real word2vec rule with a learning rate of 1, for one word and two others. In truth there are thousands of words with hundreds of numbers each.">
+      <div className="dfig two inner">
+        <svg viewBox="0 0 300 210" role="img" aria-label="The three words as arrows"><path d="M10 105H290M150 10V200" stroke="var(--line)" strokeWidth="1.5" />{[['cat', '#ff6b4a'], ['fur', '#5d7f36'], ['cup', '#3565e8']].map(([w, col]) => { const [x, y] = at(s.v[w]); return <g key={w}><line x1="150" y1="105" x2={x} y2={y} stroke={col} strokeWidth="4.5" strokeLinecap="round" /><text x={Math.max(24, Math.min(276, x))} y={y + (y < 105 ? -7 : 18)} textAnchor="middle" fill={col === '#3565e8' ? '#234fc4' : col === '#ff6b4a' ? '#c43d1e' : '#42602a'}>{w}</text></g>; })}</svg>
+        <div><p>After {s.n} round{s.n === 1 ? '' : 's'}</p><p>“cat” near “fur”: <b>{Math.round(sq(dot(s.v.cat, s.v.fur)) * 100)}%</b></p><p>“cat” near “cup”: <b>{Math.round(sq(dot(s.v.cat, s.v.cup)) * 100)}%</b></p></div>
+      </div>
+      <div className="dpick"><button onClick={() => run(1)}>Learn 1 round</button><button onClick={() => run(10)}>10 rounds</button><button onClick={() => setS({ v: V0, log: null, n: 0 })}>Start again</button></div>
+      {s.log && <div className="three pair">{s.log.map((l) => <div key={l.o}><b>“cat” and “{l.o}”: {l.t ? 'seen together' : 'not seen together'}</b><ol className="sum"><li>Score: {num(l.c[0])} × {par(l.u[0])} + {par(l.c[1])} × {par(l.u[1])} = <b>{num(l.d)}</b></li><li>Chance: <b>{num(l.p)}</b></li><li>Error: {l.t} − {num(l.p)} = <b>{num(l.e)}</b></li><li>cat, 1st: {num(l.c[0])} + {par(l.e)} × {par(l.u[0])} = <b>{num(l.now[0])}</b></li><li>cat, 2nd: {num(l.c[1])} + {par(l.e)} × {par(l.u[1])} = <b>{num(l.now[1])}</b></li></ol></div>)}</div>}
     </Fig>
   );
 }

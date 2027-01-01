@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Bars, Fig, Pick, Slide } from './DeepParts.jsx';
+import { Bars, Fig, Pick, Slide, num, par } from './DeepParts.jsx';
 
 /* ---------- gradient descent ---------- */
 const A = 14 / 3; // three taxi rides: loss = 14/3 · (w − 2)²
@@ -22,8 +22,22 @@ export function Descend() {
         <text x={X(2)} y="209" textAnchor="middle">best price: 2</text>
       </svg>
       <p>After step {path.length - 1}: price per km <b>{w.toFixed(3)}</b>, slope <b>{SLOPE(w).toFixed(2)}</b>, loss <b>{LOSS(w).toFixed(3)}</b></p>
+      {path.length > 1 && <pre className="code">{`Slope before the step:  ${num(SLOPE(path.at(-2)))}\nNew knob = ${path.at(-2).toFixed(3).replace('-', '−')} − ${rate} × ${par(SLOPE(path.at(-2)))} = ${w.toFixed(3).replace('-', '−')}`}</pre>}
       <div className="dpick"><button disabled={gone} onClick={() => walk(1)}>One step</button><button disabled={gone} onClick={() => walk(10)}>Ten steps</button><button onClick={() => setPath([0])}>Start again</button></div>
       <p role="status">{gone ? 'It has left the picture. Every step lands further away than the one before. This is called divergence.' : ['Safe but slow. Even after ten steps it is not there.', 'A good choice here: big steps at first, small ones near the bottom.', 'It jumps over the bottom each time, but the jumps get smaller, so it still arrives.', 'Too big. Press a few times and watch.'][r]}</p>
+    </Fig>
+  );
+}
+
+export function TurnKnob() {
+  const [w, setW] = useState(0.5);
+  const s = SLOPE(w);
+  return (
+    <Fig>
+      <Slide label="Price per km, the knob w" value={w} show={w.toFixed(2)} set={setW} min={0} max={4} step={0.05} />
+      <div className="wlist">{[1, 2, 3].map((km) => <div key={km}><span>{km} km, real price {2 * km}</span><i>guess {num(w * km)}</i><small>mistake {num(w * km - 2 * km)}, squared {num((w * km - 2 * km) ** 2)}</small></div>)}</div>
+      <p>Loss: <b>{num(LOSS(w))}</b>. Slope: <b>{num(s)}</b>.</p>
+      <p role="status">{Math.abs(s) < 0.01 ? 'The slope is 0. Neither up nor down helps, so you are at the bottom.' : s < 0 ? 'The slope is negative: turn the knob UP and the loss falls.' : 'The slope is positive: turn the knob DOWN and the loss falls.'}</p>
     </Fig>
   );
 }
@@ -163,7 +177,6 @@ export const oneRound = (w) => {
   }
   return { w: [a, b], log };
 };
-const num = (v) => (Math.abs(v) < 0.005 ? '0.00' : v.toFixed(2).replace('-', '−')), par = (v) => (v < 0 ? `(${num(v)})` : num(v));
 export function SevenOrOne() {
   const [s, setS] = useState({ w: [0, 0], log: null, n: 0 });
   const run = (k) => setS((o) => { let r = { w: o.w, log: o.log }; for (let i = 0; i < k; i++) r = oneRound(r.w); return { ...r, n: o.n + k }; });
