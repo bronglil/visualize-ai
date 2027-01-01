@@ -169,7 +169,7 @@ export default function App() {
   const tag = isStory ? FX[lesson.id][0].split(' ')[n] : isQuiz ? 'Check' : 'Try it';
   const first = LS.find((l) => l.id === PRACTICE[lesson.id][0]);
   const seen = new Set();
-  const nextLabel = isQuiz ? answered && !lastQuestion ? 'Next question' : (nextLesson ? `Next lesson: ${nextLesson.name}` : 'Finish this module') : n === 2 ? 'Next: try it yourself' : n === 7 ? 'Next: quick check' : 'Next';
+  const nextLabel = isQuiz ? answered && !lastQuestion ? 'Next question' : (nextLesson ? `Next lesson: ${nextLesson.name}` : 'Finish this chapter') : n === 2 ? 'Next: try it yourself' : n === 7 ? 'Next: quick check' : 'Next';
 
   return (
     <div className="shell">

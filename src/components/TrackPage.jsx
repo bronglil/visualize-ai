@@ -1,17 +1,17 @@
 import { useEffect } from 'react';
-import { G, LS } from '../data/lessons.js';
-import { COURSES } from '../data/courses.js';
+import { LS } from '../data/lessons.js';
+import { COURSES, MAIN } from '../data/courses.js';
 import { read } from '../lib/store.js';
+import ChapterLessons from './ChapterLessons.jsx';
 import CourseArt from './CourseArt.jsx';
 import TopBar from './TopBar.jsx';
 
-/* one course group: its modules, each with its own lessons */
+/* one course: its chapters, each with its lessons in detail and the short ones that belong to them */
 export default function TrackPage({ track }) {
   const done = read('see-ai-done', []);
-  const modules = track.modules.map((g) => ({ g, lessons: LS.filter((l) => l.g === g) }));
-  const all = modules.flatMap((m) => m.lessons);
-  const got = all.filter((l) => done.includes(l.id)).length;
-  const next = all.find((l) => !done.includes(l.id)) || all[0];
+  const count = track.modules.flatMap((g) => (COURSES[g].main.length ? COURSES[g].main : LS.filter((l) => l.g === g).map((l) => l.id))); // the path through this course
+  const got = count.filter((id) => done.includes(id)).length;
+  const next = count.find((id) => !done.includes(id)) || count[0], name = LS.find((l) => l.id === next).name;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -25,28 +25,23 @@ export default function TrackPage({ track }) {
           <p className="kind">{track.level}</p>
           <h1>{track.title}</h1>
           <p className="lead">{track.about}</p>
-          <a className="btn go" href={`#${next.id}`}>{got === all.length ? 'Go through it again' : got ? `Continue: ${next.name}` : 'Start this course'}</a>
-          <div className="hp"><u style={{ width: `${(got / all.length) * 100}%` }} /></div>
-          <p>{got} of {all.length} lessons finished</p>
+          <a className="btn go" href={`#${next}${MAIN.includes(next) ? '/deep' : ''}`}>{got ? 'Continue' : 'Begin'}: {name}</a>
+          <div className="hp"><u style={{ width: `${(got / count.length) * 100}%` }} /></div>
+          <p>{got} of {count.length} lessons on this path finished</p>
         </div>
         <CourseArt course={track} />
       </section>
       <section className="courses">
-        {modules.map(({ g, lessons }, i) => (
+        {track.modules.map((g, i) => (
           <article className="module" key={g} aria-labelledby={`m${g}`}>
             <header>
               <span className="cnum">{i + 1}</span>
               <div>
-                <h2 id={`m${g}`}><a href={`#${COURSES[g].slug}`}>{G[g]}</a></h2>
+                <h2 id={`m${g}`}><a href={`#${COURSES[g].slug}`}>{COURSES[g].name}</a></h2>
                 <p>{COURSES[g].about}</p>
               </div>
-              <small>{lessons.filter((l) => done.includes(l.id)).length}/{lessons.length} done</small>
             </header>
-            <ol>
-              {lessons.map((l) => (
-                <li key={l.id}><a href={`#${l.id}`} className={done.includes(l.id) ? 'done' : ''}>{l.name}</a></li>
-              ))}
-            </ol>
+            <ChapterLessons g={g} done={done} />
           </article>
         ))}
       </section>

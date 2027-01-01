@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LS } from './data/lessons.js';
-import { COURSES, TRACKS } from './data/courses.js';
+import { COURSES, MOVED, TRACKS } from './data/courses.js';
 import App from './App.jsx';
 import Home from './components/Home.jsx';
 import CoursePage from './components/CoursePage.jsx';
@@ -9,7 +9,7 @@ import DeepPage from './components/DeepPage.jsx';
 import { DEEP } from './data/deep/index.js';
 
 const where = () => {
-  const h = location.hash.slice(1);
+  const now = location.hash.slice(1), h = MOVED[now] || now;
   const [id, level] = h.split('/');
   if (level === 'deep' && DEEP[id]) return { deep: id };
   if (LS.some((l) => l.id === h)) return 'lesson';
@@ -19,7 +19,7 @@ const where = () => {
   return g < 0 ? 'home' : g;
 };
 
-/* four levels: home shows course groups, a group shows its modules, a module shows its lessons, a lesson shows only its own module */
+/* four levels: home shows the courses, a course its chapters, a chapter its lessons, a lesson only its own chapter */
 export default function Root() {
   const [page, setPage] = useState(where);
   useEffect(() => {
@@ -28,7 +28,7 @@ export default function Root() {
     return () => removeEventListener('hashchange', f);
   }, []);
   if (page === 'lesson') return <App />;
-  if (page.deep) return <DeepPage id={page.deep} />;
+  if (page.deep) return <DeepPage key={page.deep} id={page.deep} />;
   if (page.modules) return <TrackPage track={page} />;
   return page === 'home' ? <Home /> : <CoursePage g={page} />;
 }

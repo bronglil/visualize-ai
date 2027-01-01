@@ -10,5 +10,9 @@ import { llmTraining } from './how-llms-are-trained.jsx';
 import { prompting } from './prompt-anatomy.jsx';
 import { agentsDeep } from './agents.jsx';
 import { toolCalling } from './tool-calling.jsx';
+import { chunkingDeep } from './chunking.jsx';
+import { mcpDeep } from './mcp.jsx';
+import { fineTuningDeep } from './fine-tuning.jsx';
+import { testingDeep } from './testing-ai.jsx';
 
-export const DEEP = { rag, 'gradient-descent': gradientDescent, 'neural-network': neuralNetwork, tokenization, embeddings, 'self-attention': selfAttention, 'transformer-overview': transformer, 'how-llms-are-trained': llmTraining, 'prompt-anatomy': prompting, agents: agentsDeep, 'tool-calling': toolCalling };
+export const DEEP = { rag, 'gradient-descent': gradientDescent, 'neural-network': neuralNetwork, tokenization, embeddings, 'self-attention': selfAttention, 'transformer-overview': transformer, 'how-llms-are-trained': llmTraining, 'prompt-anatomy': prompting, agents: agentsDeep, 'tool-calling': toolCalling, chunking: chunkingDeep, mcp: mcpDeep, 'fine-tuning': fineTuningDeep, 'testing-ai': testingDeep };

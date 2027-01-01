@@ -11,7 +11,7 @@ import { DEEPER1 } from './deeper1.js';
 import { DEEPER2 } from './deeper2.js';
 import { DEEPER3 } from './deeper3.js';
 import { DEEPER4 } from './deeper4.js';
-import { ORDER } from './courses.js';
+import { COURSES, ORDER } from './courses.js';
 import { PRACTICE } from './practice.js';
 
 G.push(...GROUPS, ...GROUPS2, ...GROUPS3);
@@ -27,9 +27,9 @@ for (const l of [...MORE, ...ADVANCED, ...START, ...DEEPER1, ...DEEPER2, ...DEEP
   });
 }
 
-Object.assign(G, { 6: 'Neural networks and training', 10: 'Fine-tuning and training', 12: 'Advanced RAG and context', 13: 'AI agents in depth', 14: 'Reasoning and choosing words', 16: 'AI security and rules', 17: 'Testing AI', 18: 'AI that sees and hears', 19: 'Running AI for real' });
+G.splice(0, G.length, ...COURSES.map((c) => c.name)); // the chapters
 
-/* put every lesson in its course and in teaching order */
+/* put every lesson in its chapter and in teaching order */
 const byId = Object.fromEntries(LS.map((l) => [l.id, l]));
 const listed = Object.entries(ORDER).flatMap(([g, ids]) => ids.filter((id) => byId[id]).map((id) => Object.assign(byId[id], { g: +g })));
 LS.splice(0, LS.length, ...listed);

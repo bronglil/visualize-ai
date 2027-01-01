@@ -1,0 +1,9 @@
+Within thirty days, unused and in its box. [1]
+   fails: nothing
+We always take everything back, no matter what!
+   fails: ['says 30 days', 'names the source', 'promises nothing extra']
+
+The same bot, tested with more and more questions (it is truly right in 88%)
+    8 of   10 passed, so the truth is probably 49% to 94%
+   88 of  100 passed, so the truth is probably 80% to 93%
+  884 of 1000 passed, so the truth is probably 86% to 90%

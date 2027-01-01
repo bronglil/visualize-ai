@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { G, LS } from '../data/lessons.js';
-import { PATH, PLANNED, TRACKS } from '../data/courses.js';
+import { COURSES, MAIN, PATH, TRACKS } from '../data/courses.js';
 import { ST } from '../data/stories.js';
 import { createStory } from '../lib/storyEngine.js';
 import { read } from '../lib/store.js';
@@ -61,10 +61,10 @@ export default function Home() {
         <section className="hero">
           <div>
             <h1>Learn AI by watching it happen</h1>
-            <p className="lead">Every lesson starts with a short animated story, then lets you try the idea yourself. Plain words, no maths background needed. Listen in English or Hindi.</p>
+            <p className="lead">Few lessons, each explained properly: first with moving pictures, then with an example, then you try it yourself. Plain words, no background needed. With a voice in English or Hindi.</p>
             <a className="btn go" href={`#${next.id}`}>{started ? `Continue: ${next.name}` : 'Start the first lesson'}</a>
             <dl>
-              {[[TRACKS.length, 'courses'], [PATH.length, 'modules'], [LS.length, 'lessons'], [`${done.length}/${LS.length}`, 'finished']].map(([v, k]) => (
+              {[[2, 'courses'], [MAIN.length, 'lessons in detail'], [LS.length - MAIN.length, 'short lessons'], [done.length, 'finished']].map(([v, k]) => (
                 <div key={k}>
                   <dt>{k}</dt>
                   <dd>{v}</dd>
@@ -98,29 +98,24 @@ export default function Home() {
         <>
           <section className="courses">
             <h2>Courses</h2>
-            <p className="shelf-note">Follow the numbers if you are not sure where to begin.</p>
+            <p className="shelf-note">Begin with the first one. The second builds on it.</p>
             <div className="cards">
               {TRACKS.map((t, i) => {
-                const all = LS.filter((l) => t.modules.includes(l.g));
+                const all = LS.filter((l) => t.modules.includes(l.g)), main = t.modules.reduce((n, g) => n + COURSES[g].main.length, 0);
                 const got = all.filter((l) => done.includes(l.id)).length;
                 return (
                   <a className="card" key={t.slug} href={`#${t.slug}`}>
                     <CourseArt course={t} />
                     <div className="body">
-                      <h3><span className="cnum">{i + 1}</span>{t.title}</h3>
+                      <h3>{i < 2 && <span className="cnum">{i + 1}</span>}{t.title}</h3>
                       <p>{t.about}</p>
-                      <div className="top"><span>{t.modules.length} module{t.modules.length > 1 ? 's' : ''}, {all.length} lessons</span><b>{got ? `${got}/${all.length} done` : 'Open →'}</b></div>
+                      <div className="top"><span>{t.modules.length} chapters, {main ? `${main} lessons in detail` : `${all.length} short lessons`}</span><b>{got ? `${got}/${all.length} done` : 'Open →'}</b></div>
                       <div className="hp"><u style={{ width: `${(got / all.length) * 100}%` }} /></div>
                     </div>
                   </a>
                 );
               })}
             </div>
-          </section>
-          <section className="courses planned">
-            <h2>Planned courses</h2>
-            <p className="shelf-note">Not open yet.</p>
-            <ul>{PLANNED.map((p) => <li key={p}>{p}</li>)}</ul>
           </section>
         </>
       )}

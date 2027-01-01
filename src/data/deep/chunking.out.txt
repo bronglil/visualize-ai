@@ -1,0 +1,6 @@
+every 8 words        9 pieces   1 of 3 questions answered
+every 12 words       6 pieces   2 of 3 questions answered
+every 20 words       4 pieces   2 of 3 questions answered
+every 20, overlap 5  5 pieces   3 of 3 questions answered
+whole sentences      4 pieces   3 of 3 questions answered
+headings + title     3 pieces   3 of 3 questions answered

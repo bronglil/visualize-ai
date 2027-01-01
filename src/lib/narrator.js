@@ -44,7 +44,7 @@ function speakOnDevice(lang, text, rate, me) {
   const v = (synth?.getVoices() || [])
     .filter((x) => x.lang.toLowerCase().startsWith(lang))
     .sort((a, b) => good.test(b.name) - good.test(a.name))[0];
-  if (!v) return Promise.resolve('missing');
+  if (!v || !text) return Promise.resolve('missing');
   const parts = text.match(/[^.!?।]+[.!?।]*/g) || [text];
   return new Promise((done) => {
     const say = (i) => {

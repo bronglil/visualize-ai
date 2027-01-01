@@ -1,6 +1,6 @@
 # visualize-ai
 
-An illustrated React course on AI: 139 lessons in 5 courses and 20 modules, each with an animated story, a hands-on picture, a worked example and three questions.
+An illustrated React site for learning AI, in two courses: How AI works, and Build with AI. 15 lessons explain their subject in detail. In each part the idea is shown with moving pictures, then an example follows, then the reader tries it. 124 short lessons on related subjects belong to the chapters, some of them in an extra collection on programming.
 All text is in English. The voice can be English or Hindi.
 
 ## Run it on your computer
@@ -46,6 +46,13 @@ The voices were made with the open-source Kokoro model. The typeface is JetBrain
 
 ## Deep lessons
 
-A lesson can have a second, deep level at `#<lesson>/deep`. Write it in `src/data/deep/<lesson>.jsx` and list it in `src/data/deep/index.js`. Programs (`.py`) and their real output (`.out.txt`) lie next to it and are shown on the page. Finished: RAG, gradient descent, neural network, tokenization, embeddings, self-attention, transformer, LLM training, prompting, agents, tool calling. The film at the top of each deep lesson and the animated cases are in `src/data/deep/films.js`. Every deep lesson lets the reader press a button once, follow the same step by hand, change something, and check themselves.
+A lesson can have a second, deep level at `#<lesson>/deep`. Write it in `src/data/deep/<lesson>.jsx` and list it in `src/data/deep/index.js`. Programs (`.py`) and their real output (`.out.txt`) lie next to it and are shown on the page. The chapters and the learning order are in `src/data/courses.js`.
+
+- `src/data/deep/parts.js`: for every part first the idea, then the example
+- `films.js` and `films2.js`: the film at the top and the animated cases
+- `src/data/deep/craft.js`: the sums behind the live figures
+- `public/voice/<language>/film-<lesson>.json`: the voice of the films
+
+Every deep lesson lets the reader press a button once, follow the same step by hand, change something, and check themselves.
 
 Powered by Sajid.

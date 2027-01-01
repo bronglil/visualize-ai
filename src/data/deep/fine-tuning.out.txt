@@ -1,0 +1,10 @@
+LoRA: the old weight 1 stays as it is, only a and b learn (1 x 2 should become 4)
+  step 1: b = 0.00  a = 1.00  answer 2.00
+  step 2: b = 0.40  a = 1.00  answer 2.80
+  step 3: b = 0.64  a = 1.10  answer 3.40
+  step 4: b = 0.77  a = 1.17  answer 3.81
+  step 5: b = 0.82  a = 1.20  answer 3.96
+  step 6: b = 0.83  a = 1.21  answer 3.99
+ 10 examples: on its own examples 0.01, on hidden ones 3.40 (best was 2.53 in round 30)
+ 30 examples: on its own examples 0.37, on hidden ones 0.76 (best was 0.76 in round 88)
+300 examples: on its own examples 0.61, on hidden ones 0.65 (best was 0.65 in round 300)

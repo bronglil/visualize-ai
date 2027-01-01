@@ -1,0 +1,8 @@
+1. tools/list  
+   tools: ['opening_hours']
+2. tools/call opening_hours {'day': 'Sunday'}
+   isError=False: Sunday: 8 to 11
+3. tools/call opening_hours {'day': 'Sonday'}
+   isError=True: I do not know Sonday. Known: Monday, Saturday, Sunday
+4. tools/call bake_bread {}
+   error: {'code': -32602, 'message': 'Unknown tool: bake_bread'}
