@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Fig, num } from './DeepParts.jsx';
-import { CaseStage } from './Film.jsx';
+import { CaseStage } from './Stage.jsx';
 
 /* interactive pictures for the deep RAG lesson. Everything is worked out here in the browser. */
 const Pick = ({ items, value, onPick, label }) => (

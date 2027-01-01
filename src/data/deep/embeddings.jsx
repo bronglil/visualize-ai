@@ -24,8 +24,8 @@ export const embeddings = {
     </>],
     ['From counting to learning', <>
       <p>Counting works, but the lists become as long as the dictionary and are mostly zeros. Around 2013 a program called word2vec made another way popular: let a small network practise a game, and keep what it learned.</p>
-      <p>The game: here is a word, guess its neighbours. At first each word has random numbers. Each time the guess is wrong, the numbers are turned a little, by <a href="#gradient-descent/deep">gradient descent</a>. Words with similar neighbours are pushed in similar directions, until they lie close together.</p>
-      <p><b>One round on paper.</b> “Cat” starts as (0.2, 0.4). In the text it stood near “fur” (0.6, −0.2), but never near “cup” (0.5, 0.6). The rules are the same as for a <a href="#neural-network/deep">single neuron</a>:</p>
+      <p>The game: here is a word, guess its neighbours. At first each word has random numbers. Each time the guess is wrong, the numbers are turned a little, by <a href="#gradient-descent">gradient descent</a>. Words with similar neighbours are pushed in similar directions, until they lie close together.</p>
+      <p><b>One round on paper.</b> “Cat” starts as (0.2, 0.4). In the text it stood near “fur” (0.6, −0.2), but never near “cup” (0.5, 0.6). The rules are the same as for a <a href="#neural-network">single neuron</a>:</p>
       <Table head={['', 'With “fur” (right answer 1)', 'With “cup” (right answer 0)']} rows={[
         ['Score', '0.2 × 0.6 + 0.4 × (−0.2) = 0.04', '0.49 × 0.5 + 0.30 × 0.6 = 0.43'],
         ['Chance (squeezed)', '0.51', '0.61'],

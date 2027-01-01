@@ -37,7 +37,7 @@ export function Program({ code, output }) {
 
 /* choose where the fault is: cases = [[name, facts as [[label, text]], right answer, why]] */
 import { useState } from 'react';
-import { CaseStage } from './Film.jsx';
+import { CaseStage } from './Stage.jsx';
 export function Find({ cases, options, ask, hint, film, words }) {
   const [i, setI] = useState(0);
   const [a, setA] = useState(null);

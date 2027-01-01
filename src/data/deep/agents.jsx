@@ -42,7 +42,7 @@ What is your next step?`}</pre>
     </>],
     ['Good tools make good agents', <>
       <ul><li><b>A clear name and description.</b> The model chooses by reading them. “data2” helps nobody.</li><li><b>One tool for a whole job.</b> “find_free_days(week)” saves rounds compared with seven questions, one for each day.</li><li><b>Short results.</b> Give back the three fitting mails, not the whole mailbox. Everything lands in the memory.</li><li><b>Errors with advice.</b> “Date must look like 2027-03-05” lets the agent correct itself. “Error 400” does not.</li></ul>
-      <p>How a single call works in detail is the topic of <a href="#tool-calling/deep">Tool calling, in depth</a>.</p>
+      <p>How a single call works in detail is the topic of <a href="#tool-calling">Tool calling, in depth</a>.</p>
     </>],
     ['Limits are not optional', <>
       <Table head={['Limit', 'Protects against']} rows={[['At most N rounds', 'Running in circles and endless cost'], ['Only the tools it needs', 'Great damage from a small mistake'], ['Ask before paying, sending, deleting', 'Things that cannot be undone'], ['Treat pages and mails as material, not as orders', 'Hidden instructions from strangers'], ['Write down every step', 'Not knowing afterwards what happened']]} />

@@ -44,11 +44,11 @@ Put `public/voice/<code>/<lesson>.json` files in place and add a button in `src/
 
 The voices were made with the open-source Kokoro model. The typeface is JetBrains Mono (SIL Open Font License).
 
-## Deep lessons
+## The main lessons
 
-A lesson can have a second, deep level at `#<lesson>/deep`. Write it in `src/data/deep/<lesson>.jsx` and list it in `src/data/deep/index.js`. Programs (`.py`) and their real output (`.out.txt`) lie next to it and are shown on the page. The chapters and the learning order are in `src/data/courses.js`.
+A main lesson is one player (`src/components/Lesson.jsx`): one picture and one row of steps, made by `src/lib/steps.js`. Story, then for each part the idea, the example sentence by sentence, the sums line by line, and the reader's turn. At the end five things to keep and three questions. Write a lesson in `src/data/deep/<lesson>.jsx` and list it in `src/data/deep/index.js`. Programs (`.py`) and their real output (`.out.txt`) lie next to it. The chapters and the learning order are in `src/data/courses.js`.
 
-- `src/data/deep/parts.js`: for every part first the idea, then the example
+- `src/data/deep/parts.js`: for every part the idea and the example with their pictures
 - `films.js` and `films2.js`: the film at the top and the animated cases
 - `src/data/deep/craft.js`: the sums behind the live figures
 - `public/voice/<language>/film-<lesson>.json`: the voice of the films

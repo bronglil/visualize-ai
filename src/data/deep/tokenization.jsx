@@ -26,7 +26,7 @@ export const tokenization = {
     ['Cutting a new text', <>
       <p>After training, the list of rules is fixed. To cut a new text, the same rules are applied in the same order. So “replay” becomes r | e | play, although it was never in the text.</p>
       <p>Then each piece is replaced by its number in the list, its ID. To the model, “play” is perhaps 4,711 and nothing else. The ID is only a shelf number. That 4,712 comes next does not mean it is similar.</p>
-      <p>The meaning is added in the next step: for each ID the model looks up a long list of learned numbers, the embedding. More in the lesson <a href="#embeddings/deep">Embeddings, in depth</a>.</p>
+      <p>The meaning is added in the next step: for each ID the model looks up a long list of learned numbers, the embedding. More in the lesson <a href="#embeddings">Embeddings, in depth</a>.</p>
     </>],
     ['Why nothing is ever unknown', <>
       <p>What about Chinese, a rare Hindi word or an emoji? Many modern tokenizers do not start with letters but with <b>bytes</b>, the smallest parts in which a computer stores text. There are only 256 different bytes, and every text on a computer is made of them.</p>

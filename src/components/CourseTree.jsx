@@ -6,12 +6,12 @@ const Folder = ({ open }) => <svg className={`ico${open ? ' full' : ''}`} viewBo
 const File = ({ done }) => <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />{done ? <path d="M8.500 13.500l2.500 2.500 4.500-5" /> : <path d="M14 3v5h5" />}</svg>;
 const order = (g) => { const m = COURSES[g].main, all = LS.filter((l) => l.g === g); return [all.filter((l) => m.includes(l.id)), all.filter((l) => !m.includes(l.id))]; };
 
-function Lesson({ l, now, done, deep, parts, onPick }) {
+function Lesson({ l, now, done, parts, onPick }) {
   const here = l.id === now;
   return (
     <li>
-      <a href={`#${l.id}${deep ? '/deep' : ''}`} className={done.includes(l.id) ? 'done' : ''} aria-current={here ? 'page' : undefined} onClick={onPick}><File done={done.includes(l.id)} />{l.name}</a>
-      {here && parts && <ol className="sub">{parts.map(([name, go], i) => <li key={name}><button onClick={() => { onPick?.(); go(); }}>{i ? `${i}. ` : ''}{name}</button></li>)}</ol>}
+      <a href={`#${l.id}`} className={done.includes(l.id) ? 'done' : ''} aria-current={here ? 'page' : undefined} onClick={onPick}><File done={done.includes(l.id)} />{l.name}</a>
+      {here && parts && <ol className="sub">{parts.map(([name, go, on], i) => <li key={name}><button aria-current={on ? 'step' : undefined} onClick={() => { onPick?.(); go(); }}>{i && i < parts.length - 1 ? `${i}. ` : ''}{name}</button></li>)}</ol>}
     </li>
   );
 }
@@ -39,7 +39,7 @@ export default function CourseTree({ track, now, done, parts, onPick }) {
               <button className="fold" aria-expanded={isOpen} onClick={() => flip(m)}><i /><Folder open={isOpen} /><span>{String(i + 1).padStart(2, '0')}. {COURSES[m].name}</span><small>{count(list)}/{list.length}</small></button>
               {isOpen && (
                 <ol className="files">
-                  {list.map((l) => <Lesson key={l.id} {...{ l, now, done, parts, onPick }} deep={main.length > 0} />)}
+                  {list.map((l) => <Lesson key={l.id} {...{ l, now, done, parts, onPick }} />)}
                   {main.length > 0 && short.length > 0 && (
                     <li>
                       <button className="fold small" aria-expanded={moreOpen} onClick={() => flip(more)}><i /><Folder open={moreOpen} /><span>Short lessons</span><small>{count(short)}/{short.length}</small></button>

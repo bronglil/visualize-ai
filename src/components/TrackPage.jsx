@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { LS } from '../data/lessons.js';
-import { COURSES, MAIN } from '../data/courses.js';
+import { COURSES } from '../data/courses.js';
 import { read } from '../lib/store.js';
 import CourseTree from './CourseTree.jsx';
 import CourseArt from './CourseArt.jsx';
@@ -25,7 +25,7 @@ export default function TrackPage({ track }) {
           <p className="kind">{track.level}</p>
           <h1>{track.title}</h1>
           <p className="lead">{track.about}</p>
-          <a className="btn go" href={`#${next}${MAIN.includes(next) ? '/deep' : ''}`}>{got ? 'Continue' : 'Begin'}: {name}</a>
+          <a className="btn go" href={`#${next}`}>{got ? 'Continue' : 'Begin'}: {name}</a>
           <div className="hp"><u style={{ width: `${(got / count.length) * 100}%` }} /></div>
           <p>{got} of {count.length} lessons on this path finished</p>
         </div>

@@ -61,7 +61,7 @@ export default function Home() {
         <section className="hero">
           <div>
             <h1>Learn AI by watching it happen</h1>
-            <p className="lead">Few lessons, each explained properly: first with moving pictures, then with an example, then you try it yourself. Plain words, no background needed. With a voice in English or Hindi.</p>
+            <p className="lead">One moving picture per lesson, explained step by step: first the idea, then an example, then you try it yourself. Plain words, no background needed. With a voice in English or Hindi.</p>
             <a className="btn go" href={`#${next.id}`}>{started ? `Continue: ${next.name}` : 'Start the first lesson'}</a>
             <dl>
               {[[2, 'courses'], [MAIN.length, 'lessons in detail'], [LS.length - MAIN.length, 'short lessons'], [done.length, 'finished']].map(([v, k]) => (
